@@ -1,0 +1,103 @@
+{
+  "playbooks": [
+    {
+      "id": "mortgage-protection-revival",
+      "title": "Mortgage Protection Revival",
+      "useCase": "Old homeowner or mortgage protection leads",
+      "moneyLever": "Recovers leads already paid for and moves them to a licensed review appointment.",
+      "steps": [
+        "Confirm consent/source and remove suppressed contacts.",
+        "Segment homeowners by recency, mortgage context, and engagement.",
+        "Send a permission-based reactivation message tied to the original request.",
+        "Offer two appointment windows instead of asking whether they want information.",
+        "Log reply, appointment, no-show, or close-out outcome."
+      ],
+      "safeOpener": "Hi {{first_name}}, quick follow-up on the mortgage protection info you requested. Is protecting the home still something you want to review with a licensed agent, or should I close this out?"
+    },
+    {
+      "id": "no-show-recovery",
+      "title": "No-Show Recovery Sprint",
+      "useCase": "Prospects who booked but missed a call",
+      "moneyLever": "No-shows often have higher intent than cold leads because they already agreed to talk once.",
+      "steps": [
+        "Send a no-pressure recovery message within 24 hours.",
+        "Offer two specific reschedule options.",
+        "If no reply, follow up again in 48 hours with a close-the-loop message.",
+        "Move repeated no-shows to nurture instead of burning call time."
+      ],
+      "safeOpener": "Hi {{first_name}}, sorry we missed each other. If reviewing coverage is still useful, I can send two quick times to reconnect."
+    },
+    {
+      "id": "final-expense-family-context",
+      "title": "Final Expense Family Context Follow-Up",
+      "useCase": "Final expense leads with spouse/family notes",
+      "moneyLever": "Personal context makes the conversation more relevant and increases reply quality.",
+      "steps": [
+        "Review notes for family, spouse, burial cost, or fixed-income context.",
+        "Use an empathy-based opener without fear language.",
+        "Ask whether planning is still a priority.",
+        "Book a short licensed review instead of quoting in text."
+      ],
+      "safeOpener": "Hi {{first_name}}, following up on your earlier request about final expense information. Is this still something you want to review so your family has a clearer plan?"
+    }
+  ],
+  "calculators": [
+    {
+      "id": "coverage-gap",
+      "title": "Coverage Gap Estimator",
+      "description": "Estimate a simple protection gap for appointment prep. This is not advice or a quote.",
+      "fields": ["mortgageBalance", "incomeReplacement", "finalExpense", "existingCoverage"],
+      "formula": "mortgageBalance + incomeReplacement + finalExpense - existingCoverage"
+    },
+    {
+      "id": "lead-revival-roi",
+      "title": "Lead Revival ROI",
+      "description": "Estimate what recovered appointments could be worth before pitching the sprint.",
+      "fields": ["oldLeads", "replyRate", "bookingRate", "closeRate", "averageCommission"],
+      "formula": "oldLeads * replyRate * bookingRate * closeRate * averageCommission"
+    }
+  ],
+  "objections": [
+    {
+      "id": "already-have-coverage",
+      "objection": "I already have coverage.",
+      "safeResponse": "That may be great. A quick review can simply confirm whether what you have still matches your current mortgage, family, and budget. If it already fits, you will know that too.",
+      "nextQuestion": "Has anything changed since you first set it up, like mortgage balance, income, spouse, kids, or budget?"
+    },
+    {
+      "id": "too-expensive",
+      "objection": "It is probably too expensive.",
+      "safeResponse": "Totally understandable. The review is to see what options may exist and whether anything fits your situation. There is no obligation to apply.",
+      "nextQuestion": "Would it be useful to compare a few general directions with a licensed agent before deciding?"
+    },
+    {
+      "id": "send-info",
+      "objection": "Just send me information.",
+      "safeResponse": "I can send general information, but the useful part is usually a short review so the information matches your state, age range, goal, and budget.",
+      "nextQuestion": "Would a 10-minute review be easier than sorting through generic info?"
+    }
+  ],
+  "dailyTools": [
+    {
+      "id": "hot-lead-call-block",
+      "title": "Hot Lead Call Block",
+      "cadence": "Daily",
+      "task": "Call the top 10 hot leads before doing admin work.",
+      "whyItPays": "Speed-to-lead and prioritization turn existing lead spend into appointments."
+    },
+    {
+      "id": "no-show-hour",
+      "title": "No-Show Recovery Hour",
+      "cadence": "Daily",
+      "task": "Spend one focused hour recovering missed appointments and old appointment requests.",
+      "whyItPays": "No-show recovery is usually cheaper than buying more leads."
+    },
+    {
+      "id": "referral-ask",
+      "title": "Referral Ask After Good Calls",
+      "cadence": "After each positive call",
+      "task": "Ask whether anyone else recently mentioned protecting family, mortgage, or final expenses.",
+      "whyItPays": "Warm introductions lower acquisition cost and raise trust."
+    }
+  ]
+}

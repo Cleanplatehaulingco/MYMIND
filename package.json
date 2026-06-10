@@ -1,0 +1,16 @@
+{
+  "name": "revenue-atlas-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Revenue Atlas AI lead revival MVP with static workbench and local API.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node scripts/smoke-test.js",
+    "check": "node --check server/index.js && node --check assets/app.js && node --check scripts/smoke-test.js",
+    "deploy:check": "node scripts/verify-deploy-files.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
