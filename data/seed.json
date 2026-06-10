@@ -1,0 +1,178 @@
+{
+  "leads": [
+    {
+      "id": "lead-001",
+      "name": "Sarah Mitchell",
+      "state": "TX",
+      "source": "Mortgage protection landing page",
+      "product": "Mortgage protection",
+      "status": "Hot",
+      "score": 91,
+      "lastTouch": "2026-06-06",
+      "nextAction": "Call today + send short reactivation text",
+      "notes": "Homeowner requested protection info after closing. Opened last two emails.",
+      "consent": "Web form opt-in recorded",
+      "conversionBucket": "Recent mortgage protection inquiry with email engagement"
+    },
+    {
+      "id": "lead-002",
+      "name": "James Rodriguez",
+      "state": "FL",
+      "source": "Final expense lead vendor",
+      "product": "Final expense",
+      "status": "Warm",
+      "score": 77,
+      "lastTouch": "2026-05-30",
+      "nextAction": "Send value follow-up and ask if protection is still a priority",
+      "notes": "Asked about burial cost coverage for spouse. No appointment yet.",
+      "consent": "Vendor consent documentation pending review",
+      "conversionBucket": "Final expense inquiry with spouse context; blocked until source is reviewed"
+    },
+    {
+      "id": "lead-003",
+      "name": "Angela Brooks",
+      "state": "NC",
+      "source": "Facebook lead form",
+      "product": "Term life",
+      "status": "No-show",
+      "score": 84,
+      "lastTouch": "2026-06-02",
+      "nextAction": "Send no-show recovery message with two calendar options",
+      "notes": "Missed Saturday appointment. Has two kids and mortgage balance.",
+      "consent": "Lead form opt-in recorded",
+      "conversionBucket": "No-show recovery: already agreed to an appointment once"
+    },
+    {
+      "id": "lead-004",
+      "name": "Robert Kim",
+      "state": "GA",
+      "source": "Old CRM import",
+      "product": "IUL review",
+      "status": "Needs approval",
+      "score": 68,
+      "lastTouch": "2026-04-18",
+      "nextAction": "Review compliance language before sending",
+      "notes": "Interested in cash value discussion. Avoid performance claims.",
+      "consent": "CRM source needs confirmation",
+      "conversionBucket": "Old CRM lead with detailed notes; needs consent/source cleanup first"
+    },
+    {
+      "id": "lead-005",
+      "name": "Denise Walker",
+      "state": "AZ",
+      "source": "Referral",
+      "product": "Life insurance review",
+      "status": "Appointment set",
+      "score": 88,
+      "lastTouch": "2026-06-08",
+      "nextAction": "Confirm appointment and send prep checklist",
+      "notes": "Appointment booked for Thursday. Wants spouse included.",
+      "consent": "Referral permission confirmed",
+      "conversionBucket": "Referral lead with appointment already set"
+    }
+  ],
+  "auditEvents": [],
+  "agency": {
+    "id": "agency-001",
+    "name": "Enterprise Life Distribution Demo",
+    "model": "Agency / IMO / FMO rollout",
+    "weeklyPremiumTarget": 250000,
+    "appointmentTarget": 180,
+    "placementRateTarget": 0.68,
+    "activeAgentsTarget": 125
+  },
+  "agents": [
+    {
+      "id": "agent-001",
+      "name": "Maya Carter",
+      "upline": "Regional VP A",
+      "state": "TX",
+      "level": "Senior Producer",
+      "activeLeads": 384,
+      "hotLeads": 42,
+      "appointments": 18,
+      "noShowsRecovered": 6,
+      "draftsApproved": 91,
+      "projectedPremium": 42000,
+      "placementRate": 0.71,
+      "status": "On pace"
+    },
+    {
+      "id": "agent-002",
+      "name": "Chris Bennett",
+      "upline": "Regional VP A",
+      "state": "FL",
+      "level": "Builder",
+      "activeLeads": 512,
+      "hotLeads": 57,
+      "appointments": 22,
+      "noShowsRecovered": 8,
+      "draftsApproved": 118,
+      "projectedPremium": 56500,
+      "placementRate": 0.66,
+      "status": "Needs placement coaching"
+    },
+    {
+      "id": "agent-003",
+      "name": "Tanya Wilson",
+      "upline": "Regional VP B",
+      "state": "NC",
+      "level": "New Agent",
+      "activeLeads": 221,
+      "hotLeads": 18,
+      "appointments": 9,
+      "noShowsRecovered": 4,
+      "draftsApproved": 44,
+      "projectedPremium": 18500,
+      "placementRate": 0.54,
+      "status": "Needs activity"
+    },
+    {
+      "id": "agent-004",
+      "name": "Derek Stone",
+      "upline": "Regional VP C",
+      "state": "AZ",
+      "level": "Senior Producer",
+      "activeLeads": 463,
+      "hotLeads": 61,
+      "appointments": 27,
+      "noShowsRecovered": 11,
+      "draftsApproved": 132,
+      "projectedPremium": 73500,
+      "placementRate": 0.74,
+      "status": "Top performer"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "camp-001",
+      "name": "No-Show Recovery Blitz",
+      "segment": "Missed appointments last 30 days",
+      "leads": 418,
+      "replyRate": 0.18,
+      "bookingRate": 0.42,
+      "projectedPremium": 86000,
+      "complianceStatus": "Approved templates only"
+    },
+    {
+      "id": "camp-002",
+      "name": "Mortgage Protection Revival",
+      "segment": "Homeowner leads older than 14 days",
+      "leads": 1240,
+      "replyRate": 0.09,
+      "bookingRate": 0.31,
+      "projectedPremium": 146000,
+      "complianceStatus": "Consent review required"
+    },
+    {
+      "id": "camp-003",
+      "name": "Final Expense Family Context",
+      "segment": "FE leads with spouse/family notes",
+      "leads": 685,
+      "replyRate": 0.12,
+      "bookingRate": 0.36,
+      "projectedPremium": 99000,
+      "complianceStatus": "Approved templates only"
+    }
+  ]
+}

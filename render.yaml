@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: revenue-atlas-ai
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_PATH
+        value: /var/data/store.json
+    disk:
+      name: revenue-atlas-data
+      mountPath: /var/data
+      sizeGB: 1
