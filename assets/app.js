@@ -107,15 +107,53 @@ const state = {
   agency: null,
   agents: [],
   campaigns: [],
+  campaignLibrary: { playbooks: [], dispositions: [] },
+  scriptLibrary: { products: [], objections: [] },
+  workflow: { activeSequences: [], tasks: [], approvals: [], integrations: [], metrics: {} },
+  messaging: { messages: [], appointments: [], slots: [], metrics: {} },
+  activeMessageId: null,
+  activeSequenceId: null,
+  enterprise: null,
+  owner: null,
   enterprise: null,
   apiOnline: false
 };
 
 const els = {
+  authPanel: document.getElementById("authPanel"),
+  authStatus: document.getElementById("authStatus"),
+  loginPassword: document.getElementById("loginPassword"),
+  loginRole: document.getElementById("loginRole"),
+  loginButton: document.getElementById("loginButton"),
+  logoutButton: document.getElementById("logoutButton"),
   metricTotal: document.getElementById("metricTotal"),
   metricHot: document.getElementById("metricHot"),
   metricAppointments: document.getElementById("metricAppointments"),
   metricApproval: document.getElementById("metricApproval"),
+  pipelineMode: document.getElementById("pipelineMode"),
+  pipelineSummary: document.getElementById("pipelineSummary"),
+  pipelineColumns: document.getElementById("pipelineColumns"),
+  pipelineFollowups: document.getElementById("pipelineFollowups"),
+  scheduleMode: document.getElementById("scheduleMode"),
+  scheduleSummary: document.getElementById("scheduleSummary"),
+  scheduleList: document.getElementById("scheduleList"),
+  crmLeadForm: document.getElementById("crmLeadForm"),
+  crmFormMode: document.getElementById("crmFormMode"),
+  crmLeadId: document.getElementById("crmLeadId"),
+  crmName: document.getElementById("crmName"),
+  crmPhone: document.getElementById("crmPhone"),
+  crmEmail: document.getElementById("crmEmail"),
+  crmState: document.getElementById("crmState"),
+  crmProduct: document.getElementById("crmProduct"),
+  crmStatus: document.getElementById("crmStatus"),
+  crmSource: document.getElementById("crmSource"),
+  crmNextAction: document.getElementById("crmNextAction"),
+  crmNotes: document.getElementById("crmNotes"),
+  crmConsent: document.getElementById("crmConsent"),
+  crmFormOutput: document.getElementById("crmFormOutput"),
+  loadSelectedLead: document.getElementById("loadSelectedLead"),
+  saveSelectedLead: document.getElementById("saveSelectedLead"),
+  clearCrmForm: document.getElementById("clearCrmForm"),
   agencyName: document.getElementById("agencyName"),
   agencyPremium: document.getElementById("agencyPremium"),
   premiumProgress: document.getElementById("premiumProgress"),
@@ -125,6 +163,13 @@ const els = {
   activeCampaigns: document.getElementById("activeCampaigns"),
   agentRows: document.getElementById("agentRows"),
   campaignList: document.getElementById("campaignList"),
+  loadOwnerTower: document.getElementById("loadOwnerTower"),
+  ownerDailyReport: document.getElementById("ownerDailyReport"),
+  ownerWeeklyReport: document.getElementById("ownerWeeklyReport"),
+  ownerSummary: document.getElementById("ownerSummary"),
+  sourceRoiRows: document.getElementById("sourceRoiRows"),
+  rescueQueue: document.getElementById("rescueQueue"),
+  ownerReportOutput: document.getElementById("ownerReportOutput"),
   csvImportText: document.getElementById("csvImportText"),
   previewImport: document.getElementById("previewImport"),
   commitImport: document.getElementById("commitImport"),
@@ -140,6 +185,25 @@ const els = {
   fullReport: document.getElementById("fullReport"),
   sourceAnalysis: document.getElementById("sourceAnalysis"),
   agentSuccessPlan: document.getElementById("agentSuccessPlan"),
+  complianceCommand: document.getElementById("complianceCommand"),
+  roiActionPlan: document.getElementById("roiActionPlan"),
+  analysisOutput: document.getElementById("analysisOutput"),
+  powerDialNext: document.getElementById("powerDialNext"),
+  oldLeadSprint: document.getElementById("oldLeadSprint"),
+  dialerRefresh: document.getElementById("dialerRefresh"),
+  dialerPanelOutput: document.getElementById("dialerPanelOutput"),
+  productScriptSelect: document.getElementById("productScriptSelect"),
+  showObjections: document.getElementById("showObjections"),
+  loadMoneyMap: document.getElementById("loadMoneyMap"),
+  successLock: document.getElementById("successLock"),
+  refreshMoneyMap: document.getElementById("refreshMoneyMap"),
+  runUnderwriting: document.getElementById("runUnderwriting"),
+  underwritingNotes: document.getElementById("underwritingNotes"),
+  buildBlueprint: document.getElementById("buildBlueprint"),
+  loadPlacement: document.getElementById("loadPlacement"),
+  runSalesCoach: document.getElementById("runSalesCoach"),
+  salesCoachNotes: document.getElementById("salesCoachNotes"),
+  productionOutput: document.getElementById("productionOutput"),
   analysisOutput: document.getElementById("analysisOutput"),
   coverageGapValue: document.getElementById("coverageGapValue"),
   revivalRoiValue: document.getElementById("revivalRoiValue"),
@@ -157,6 +221,20 @@ const els = {
   leadStatus: document.getElementById("leadStatus"),
   leadDetails: document.getElementById("leadDetails"),
   draftMessage: document.getElementById("draftMessage"),
+  campaignPlaybook: document.getElementById("campaignPlaybook"),
+  dispositionButtons: document.getElementById("dispositionButtons"),
+  previewCampaign: document.getElementById("previewCampaign"),
+  loadWorkflowQueue: document.getElementById("loadWorkflowQueue"),
+  loadDialerQueue: document.getElementById("loadDialerQueue"),
+  callBrief: document.getElementById("callBrief"),
+  dialLiveTwilio: document.getElementById("dialLiveTwilio"),
+  approveActiveSequence: document.getElementById("approveActiveSequence"),
+  exportIntegrationJob: document.getElementById("exportIntegrationJob"),
+  draftClientText: document.getElementById("draftClientText"),
+  sendInternalText: document.getElementById("sendInternalText"),
+  sendLiveTwilio: document.getElementById("sendLiveTwilio"),
+  simulateClientReply: document.getElementById("simulateClientReply"),
+  autopilotOutput: document.getElementById("autopilotOutput"),
   checkConsent: document.getElementById("checkConsent"),
   checkHuman: document.getElementById("checkHuman"),
   checkClaims: document.getElementById("checkClaims"),
@@ -199,11 +277,19 @@ function applyServerState(payload) {
   if (payload.leads) state.leads = payload.leads;
   if (payload.auditEvents) state.log = payload.auditEvents;
   if (payload.lead) {
+    const exists = state.leads.some((lead) => lead.id === payload.lead.id);
+    state.leads = exists ? state.leads.map((lead) => lead.id === payload.lead.id ? payload.lead : lead) : [payload.lead, ...state.leads];
+    state.selectedId = payload.lead.id;
     state.leads = state.leads.map((lead) => lead.id === payload.lead.id ? payload.lead : lead);
   }
   if (payload.agency) state.agency = payload.agency;
   if (payload.agents) state.agents = payload.agents;
   if (payload.campaigns) state.campaigns = payload.campaigns;
+  if (payload.owner) state.owner = payload.owner;
+  if (payload.workflow) state.workflow = payload.workflow;
+  if (payload.messaging) state.messaging = payload.messaging;
+  if (payload.message?.id) state.activeMessageId = payload.message.id;
+  if (payload.sequence?.id) state.activeSequenceId = payload.sequence.id;
   state.apiOnline = true;
   save();
 }
@@ -214,9 +300,126 @@ async function apiRequest(path, options = {}) {
     ...options
   });
   const payload = await response.json();
+  if (!response.ok) {
+    if (response.status === 401 && els.authStatus) els.authStatus.textContent = "Login required before API access.";
+    throw new Error(payload.error || "API request failed");
+  }
   if (!response.ok) throw new Error(payload.error || "API request failed");
   applyServerState(payload);
   return payload;
+}
+
+function selectedLeadFormPayload() {
+  return {
+    name: els.crmName?.value?.trim() || "",
+    phone: els.crmPhone?.value?.trim() || "",
+    email: els.crmEmail?.value?.trim() || "",
+    state: els.crmState?.value?.trim().toUpperCase() || "",
+    product: els.crmProduct?.value || "Life insurance review",
+    status: els.crmStatus?.value || "New",
+    source: els.crmSource?.value?.trim() || "Manual CRM entry",
+    nextAction: els.crmNextAction?.value?.trim() || "Call and log outcome",
+    notes: els.crmNotes?.value?.trim() || "",
+    consent: els.crmConsent?.value?.trim() || "Needs review"
+  };
+}
+
+function clearCrmLeadForm() {
+  els.crmLeadForm?.reset();
+  if (els.crmLeadId) els.crmLeadId.value = "";
+  if (els.crmFormMode) els.crmFormMode.textContent = "New lead";
+  if (els.crmFormOutput) els.crmFormOutput.textContent = "Ready to add or update your pipeline.";
+}
+
+function loadSelectedLeadIntoForm() {
+  const lead = selectedLead();
+  if (!lead) {
+    if (els.crmFormOutput) els.crmFormOutput.textContent = "Select a lead first.";
+    return;
+  }
+  if (els.crmLeadId) els.crmLeadId.value = lead.id || "";
+  if (els.crmName) els.crmName.value = lead.name || "";
+  if (els.crmPhone) els.crmPhone.value = lead.phone || "";
+  if (els.crmEmail) els.crmEmail.value = lead.email || "";
+  if (els.crmState) els.crmState.value = lead.state || "";
+  if (els.crmProduct) els.crmProduct.value = lead.product || "Life insurance review";
+  if (els.crmStatus) els.crmStatus.value = lead.status || "Warm";
+  if (els.crmSource) els.crmSource.value = lead.source || "";
+  if (els.crmNextAction) els.crmNextAction.value = lead.nextAction || "";
+  if (els.crmNotes) els.crmNotes.value = lead.notes || "";
+  if (els.crmConsent) els.crmConsent.value = lead.consent || "Needs review";
+  if (els.crmFormMode) els.crmFormMode.textContent = `Editing ${lead.name}`;
+  if (els.crmFormOutput) els.crmFormOutput.textContent = "Loaded selected lead. Make edits and hit Save selected.";
+}
+
+async function addCrmLead(event) {
+  event?.preventDefault();
+  const payload = selectedLeadFormPayload();
+  if (!payload.name) {
+    if (els.crmFormOutput) els.crmFormOutput.textContent = "Name is required.";
+    return;
+  }
+  try {
+    const response = await apiRequest("/api/leads", { method: "POST", body: JSON.stringify(payload) });
+    if (els.crmFormOutput) els.crmFormOutput.textContent = `Added ${response.lead.name} to your CRM.`;
+    clearCrmLeadForm();
+    render();
+  } catch (error) {
+    const lead = { id: `local-${Date.now()}`, ...payload, score: 60, lastTouch: new Date().toISOString().slice(0, 10), conversionBucket: "Manual CRM entry" };
+    state.leads = [lead, ...state.leads];
+    state.selectedId = lead.id;
+    state.apiOnline = false;
+    save();
+    if (els.crmFormOutput) els.crmFormOutput.textContent = `Saved locally: ${lead.name}. API error: ${error.message}`;
+    clearCrmLeadForm();
+    render();
+  }
+}
+
+async function saveSelectedCrmLead() {
+  const id = els.crmLeadId?.value || state.selectedId;
+  if (!id) {
+    if (els.crmFormOutput) els.crmFormOutput.textContent = "Select and load a lead before saving.";
+    return;
+  }
+  const payload = selectedLeadFormPayload();
+  try {
+    const response = await apiRequest(`/api/leads/${id}`, { method: "PATCH", body: JSON.stringify(payload) });
+    if (els.crmFormOutput) els.crmFormOutput.textContent = `Saved ${response.lead.name}.`;
+    render();
+  } catch (error) {
+    state.leads = state.leads.map((lead) => lead.id === id ? { ...lead, ...payload, lastTouch: new Date().toISOString().slice(0, 10) } : lead);
+    state.selectedId = id;
+    state.apiOnline = false;
+    save();
+    if (els.crmFormOutput) els.crmFormOutput.textContent = `Saved locally. API error: ${error.message}`;
+    render();
+  }
+}
+
+async function loadAuthStatus() {
+  try {
+    const payload = await apiRequest("/api/me");
+    if (els.authStatus) els.authStatus.textContent = payload.authRequired ? `Logged in as ${payload.user?.role || "user"}` : "Development mode: API unlocked";
+  } catch {
+    if (els.authStatus) els.authStatus.textContent = "Login required";
+  }
+}
+
+async function login() {
+  try {
+    const payload = await apiRequest("/api/auth/login", { method: "POST", body: JSON.stringify({ password: els.loginPassword?.value || "", role: els.loginRole?.value || "owner" }) });
+    if (els.authStatus) els.authStatus.textContent = payload.authRequired ? `Logged in as ${payload.user.role}` : "Development mode: API unlocked";
+    await loadFromAPI();
+    render();
+  } catch (error) {
+    if (els.authStatus) els.authStatus.textContent = `Login failed: ${error.message}`;
+  }
+}
+
+async function logout() {
+  await fetch("/api/auth/logout", { method: "POST" });
+  if (els.authStatus) els.authStatus.textContent = "Logged out";
 }
 
 async function loadFromAPI() {
@@ -224,6 +427,14 @@ async function loadFromAPI() {
     await apiRequest("/api/leads");
     const resourceResponse = await fetch("/api/resources/life-insurance");
     if (resourceResponse.ok) state.resources = await resourceResponse.json();
+    const campaignLibraryResponse = await fetch("/api/campaign-library");
+    if (campaignLibraryResponse.ok) state.campaignLibrary = await campaignLibraryResponse.json();
+    const scriptLibraryResponse = await fetch("/api/scripts/product-library");
+    if (scriptLibraryResponse.ok) state.scriptLibrary = await scriptLibraryResponse.json();
+    const workflowResponse = await fetch("/api/workflows");
+    if (workflowResponse.ok) state.workflow = await workflowResponse.json();
+    const messagingResponse = await fetch("/api/messaging/desk");
+    if (messagingResponse.ok) state.messaging = await messagingResponse.json();
     const enterpriseResponse = await fetch("/api/enterprise/summary");
     if (enterpriseResponse.ok) {
       state.enterprise = await enterpriseResponse.json();
@@ -231,6 +442,8 @@ async function loadFromAPI() {
       state.agents = state.enterprise.agents || [];
       state.campaigns = state.enterprise.campaigns || [];
     }
+    const ownerResponse = await fetch("/api/owner/control-tower");
+    if (ownerResponse.ok) state.owner = await ownerResponse.json();
   } catch (error) {
     state.apiOnline = false;
     console.warn("Revenue Atlas API unavailable; using local demo mode.", error.message);
@@ -320,6 +533,98 @@ function renderEnterprise() {
       <p>${escapeHTML(campaign.complianceStatus)}</p>
     </article>
   `).join("") || `<p>No campaigns loaded.</p>`;
+}
+
+
+function renderOwnerTower() {
+  const owner = state.owner || {};
+  const summary = owner.ownerSummary || { rescuePremiumAtRisk: 0, rescueLeads: 0, sourcesUnderReview: 0, activeAgents: state.agents.length };
+  if (els.ownerSummary) {
+    els.ownerSummary.innerHTML = `
+      <div><span>Rescue premium at risk</span><strong>${formatCurrency(summary.rescuePremiumAtRisk)}</strong><em>Untouched high-intent leads</em></div>
+      <div><span>Rescue leads</span><strong>${summary.rescueLeads || 0}</strong><em>Escalate or reassign</em></div>
+      <div><span>Sources under review</span><strong>${summary.sourcesUnderReview || 0}</strong><em>ROI or consent risk</em></div>
+      <div><span>Active agents</span><strong>${summary.activeAgents || 0}</strong><em>Manager-controlled rollout</em></div>
+    `;
+  }
+  if (els.sourceRoiRows) {
+    els.sourceRoiRows.innerHTML = (owner.sourceRoi || []).map((source) => `
+      <tr>
+        <td><strong>${escapeHTML(source.source)}</strong><br><small>${escapeHTML(source.recommendation)}</small></td>
+        <td>${formatCurrency(source.spend)}</td>
+        <td>${source.leads}</td>
+        <td>${source.appointments}</td>
+        <td><strong>${formatCurrency(source.projectedPlacedPremium)}</strong></td>
+        <td><span class="badge ${Number(source.roi || 0) >= 2 ? "good" : Number(source.roi || 0) < 1 ? "bad" : "warm"}">${Number(source.roi || 0).toFixed(2)}x</span></td>
+        <td>${escapeHTML(source.recommendation)}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="7">No source ROI loaded.</td></tr>`;
+  }
+  if (els.rescueQueue) {
+    els.rescueQueue.innerHTML = (owner.rescueQueue || []).slice(0, 8).map((item) => `
+      <article class="rescue-card">
+        <div><strong>${escapeHTML(item.leadName)}</strong><span>${escapeHTML(item.product)} · ${escapeHTML(item.source)}</span></div>
+        <p>${escapeHTML(item.rescueReason)}</p>
+        <ul>
+          <li>Score ${item.score} · ${item.daysUntouched} days untouched</li>
+          <li>Assigned to ${escapeHTML(item.assignedAgent)} · ${formatCurrency(item.estimatedPremium)} estimated premium</li>
+        </ul>
+        <button class="btn rescue-reassign" data-lead-id="${escapeHTML(item.leadId)}" type="button">Reassign rescue lead</button>
+      </article>
+    `).join("") || `<p>No rescue leads currently flagged.</p>`;
+  }
+  if (els.ownerReportOutput && owner.dailyReport) {
+    els.ownerReportOutput.innerHTML = ownerReportHTML(owner.dailyReport, owner.alerts || []);
+  }
+}
+
+function ownerReportHTML(report, alerts = []) {
+  return `
+    <h3>${escapeHTML(report.headline || "Owner report")}</h3>
+    <div class="report-grid">
+      <div class="report-card"><span>Cadence</span><strong>${escapeHTML(report.cadence || "daily")}</strong></div>
+      <div class="report-card"><span>Alerts</span><strong>${alerts.length}</strong></div>
+      <div class="report-card"><span>Wins</span><strong>${(report.wins || []).length}</strong></div>
+      <div class="report-card"><span>Actions</span><strong>${(report.nextActions || []).length}</strong></div>
+    </div>
+    ${alerts.length ? `<h3>Untouched hot-lead alerts</h3><ul>${alerts.map((alert) => `<li><strong>${escapeHTML(alert.severity)}:</strong> ${escapeHTML(alert.message)}</li>`).join("")}</ul>` : ""}
+    <h3>Wins</h3><ul>${(report.wins || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <h3>Risks</h3><ul>${(report.risks || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <h3>Owner next actions</h3><ul>${(report.nextActions || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+  `;
+}
+
+async function loadOwnerTower() {
+  try {
+    const payload = await apiRequest("/api/owner/control-tower");
+    state.owner = payload;
+    renderOwnerTower();
+  } catch (error) {
+    els.ownerReportOutput.textContent = `Owner control tower failed: ${error.message}`;
+  }
+}
+
+async function loadOwnerReport(cadence) {
+  try {
+    const payload = await apiRequest(`/api/owner/report?cadence=${cadence}`);
+    els.ownerReportOutput.innerHTML = ownerReportHTML(payload, state.owner?.alerts || []);
+  } catch (error) {
+    els.ownerReportOutput.textContent = `Owner report failed: ${error.message}`;
+  }
+}
+
+async function reassignRescueLead(leadId) {
+  const sortedAgents = [...(state.agents || [])].sort((a, b) => Number(a.hotLeads || 0) - Number(b.hotLeads || 0));
+  const target = sortedAgents[0];
+  if (!target) return;
+  try {
+    const payload = await apiRequest(`/api/owner/rescue/${leadId}/reassign`, { method: "POST", body: JSON.stringify({ agentId: target.id }) });
+    state.owner = payload.owner;
+    render();
+    addCopilotMessage("assistant", `<p>Owner rescue workflow reassigned the lead to ${escapeHTML(target.name)} and logged the action.</p>`);
+  } catch (error) {
+    els.ownerReportOutput.textContent = `Reassignment failed: ${error.message}`;
+  }
 }
 
 function summaryHTML(payload) {
@@ -436,6 +741,25 @@ async function loadAgentSuccessPlan() {
   }
 }
 
+async function loadComplianceCommand() {
+  try {
+    const response = await fetch("/api/compliance/command-center");
+    const command = await response.json();
+    els.analysisOutput.innerHTML = `<strong>Compliance + Legal Command · readiness ${command.readinessScore}/100</strong><p>${escapeHTML(command.liveMessagingStatus)}</p>${reportCards(command.controls.map((control) => [control.name, control.status]))}<h3>Compliance/legal team</h3><ul>${command.team.map((member) => `<li><strong>${escapeHTML(member.name)}:</strong> ${escapeHTML(member.responsibility)}</li>`).join("")}</ul><h3>Next legal actions</h3><ul>${command.nextLegalActions.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
+  } catch (error) {
+    els.analysisOutput.textContent = `Compliance command failed: ${error.message}`;
+  }
+}
+
+async function loadRoiActionPlan() {
+  try {
+    const response = await fetch("/api/roi/action-plan");
+    const plan = await response.json();
+    els.analysisOutput.innerHTML = `<strong>${escapeHTML(plan.headline)} · ${formatCurrency(plan.estimatedCommissionOpportunity)} estimated commission opportunity</strong><h3>Owner priorities</h3><ul>${plan.ownerPriorities.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul><h3>Top agent actions</h3>${plan.agentInstructions.map((item) => `<div class="resource-item"><span>${escapeHTML(item.leadName)} · score ${item.score}</span><p>${escapeHTML(item.action)}</p></div>`).join("")}<h3>Owner controls</h3><ul>${plan.ownerControls.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul><p>${escapeHTML(plan.complianceNotes.join(" "))}</p>`;
+  } catch (error) {
+    els.analysisOutput.textContent = `ROI action plan failed: ${error.message}`;
+  }
+}
 
 function calculatorInputPayload() {
   return {
@@ -535,10 +859,562 @@ async function reviewDraftCompliance() {
   }
 }
 
+
+function renderMoneyMap(map) {
+  return `
+    <h3>${escapeHTML(map.headline || "Daily money map")}</h3>
+    <div class="report-grid">
+      <div class="report-card"><span>Today score</span><strong>${map.todayScore || 0}</strong></div>
+      <div class="report-card"><span>Target appointments</span><strong>${map.productionMath?.targetAppointments || 0}</strong></div>
+      <div class="report-card"><span>Suggested calls</span><strong>${map.productionMath?.suggestedCalls || 0}</strong></div>
+      <div class="report-card"><span>Est. commission at target</span><strong>${formatCurrency(map.productionMath?.estimatedCommissionAtTarget || 0)}</strong></div>
+    </div>
+    <h3>Top money priorities</h3>
+    <ul>${(map.moneyPriorities || []).map((item) => `<li><strong>${escapeHTML(item.priority)}</strong> · ${escapeHTML(item.name)} — ${escapeHTML(item.action || item.reason || "")}</li>`).join("")}</ul>
+    <h3>Call blocks</h3>
+    <ul>${(map.callBlocks || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <h3>Manager coaching</h3>
+    <ul>${(map.managerCoaching || []).slice(0, 4).map((item) => `<li><strong>${escapeHTML(item.name)}</strong> · ${escapeHTML(item.focus)} — ${escapeHTML(item.action)}</li>`).join("")}</ul>
+    <p>${escapeHTML(map.disclaimer || "")}</p>`;
+}
+
+function renderUnderwritingNavigator(data) {
+  return `
+    <h3>Field Underwriting Navigator</h3>
+    <p><strong>${escapeHTML(data.fitSummary || "Review intake before application.")}</strong></p>
+    <h3>Concerns to clear</h3><ul>${(data.concerns || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <h3>Questions to ask</h3><ul>${(data.questionsToAsk || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <h3>Documents to collect</h3><ul>${(data.documentsToCollect || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <p><strong>Safe positioning:</strong> ${escapeHTML(data.safePositioning || "")}</p>`;
+}
+
+function renderProtectionBlueprint(data) {
+  return `
+    <h3>Client Protection Blueprint</h3>
+    <div class="report-grid"><div class="report-card"><span>Estimated planning gap</span><strong>${formatCurrency(data.estimatedProtectionGap || 0)}</strong></div></div>
+    <p>${escapeHTML(data.clientSummary || "")}</p>
+    <h3>Blueprint categories</h3><ul>${(data.blueprint || []).map((item) => `<li><strong>${escapeHTML(item.category)}</strong> · ${formatCurrency(item.amount)} — ${escapeHTML(item.reason)}</li>`).join("")}</ul>
+    <h3>Call flow</h3><ul>${(data.callFlow || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <p>${escapeHTML(data.disclaimer || "")}</p>`;
+}
+
+function renderPlacementCommand(data) {
+  return `
+    <h3>Placement & Persistency Command</h3>
+    <div class="report-grid">
+      <div class="report-card"><span>Active apps</span><strong>${data.summary?.activeApplications || 0}</strong></div>
+      <div class="report-card"><span>At risk</span><strong>${data.summary?.atRiskPlacements || 0}</strong></div>
+      <div class="report-card"><span>Projected AP</span><strong>${formatCurrency(data.summary?.projectedAnnualPremium || 0)}</strong></div>
+      <div class="report-card"><span>Commission at risk</span><strong>${formatCurrency(data.summary?.commissionAtRisk || 0)}</strong></div>
+    </div>
+    <h3>Alerts</h3><ul>${(data.alerts || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("") || "<li>No placement alerts yet.</li>"}</ul>
+    <h3>Pending cases</h3><ul>${(data.pending || []).map((item) => `<li><strong>${escapeHTML(item.name)}</strong> · ${escapeHTML(item.status)} · ${formatCurrency(item.annualPremium)} AP — ${escapeHTML(item.nextAction)}</li>`).join("")}</ul>
+    <h3>Persistency plays</h3><ul>${(data.persistencyPlays || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
+}
+
+function renderSalesCoach(data) {
+  return `
+    <h3>Live Sales Call Coach</h3>
+    <p><strong>Detected objection:</strong> ${escapeHTML(data.detectedObjection || "General")}</p>
+    <p><strong>Call objective:</strong> ${escapeHTML(data.callObjective || "")}</p>
+    <p><strong>Safe opener:</strong> ${escapeHTML(data.opener || "")}</p>
+    <h3>Response ideas</h3><ul>${(data.responseIdeas || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <h3>Questions</h3><ul>${(data.questions || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <h3>After-call actions</h3><ul>${(data.afterCallActions || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <h3>Compliance notes</h3><ul>${(data.complianceNotes || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
+}
+
+function renderSuccessLock(data) {
+  return `
+    <h3>${escapeHTML(data.headline)}</h3>
+    <p>${escapeHTML(data.promise)}</p>
+    <div class="report-grid">
+      <div class="report-card"><span>Calls/day</span><strong>${data.scoreboard?.calls || 0}</strong></div>
+      <div class="report-card"><span>Conversations</span><strong>${data.scoreboard?.conversations || 0}</strong></div>
+      <div class="report-card"><span>Appointments</span><strong>${data.scoreboard?.appointments || 0}</strong></div>
+      <div class="report-card"><span>Applications</span><strong>${data.scoreboard?.applications || 0}</strong></div>
+    </div>
+    <h3>Today’s non-negotiables</h3><ul>${(data.today || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <h3>14-day ramp</h3>${(data.fourteenDayRamp || []).map((item) => `<div class="resource-item"><span>${escapeHTML(item.day)}</span><p>${escapeHTML(item.focus)}</p></div>`).join("")}
+    <h3>Safe scripts</h3><ul>${(data.scripts || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    <h3>Guardrails</h3><ul>${(data.guardrails || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
+}
+
+async function loadSuccessLock() {
+  els.productionOutput.textContent = "Building new-agent success lock...";
+  try {
+    const data = await apiRequest("/api/agent/success-lock");
+    els.productionOutput.innerHTML = renderSuccessLock(data);
+  } catch (error) {
+    els.productionOutput.textContent = `Success lock failed: ${error.message}`;
+  }
+}
+
+async function loadDailyMoneyMap() {
+  els.productionOutput.textContent = "Building today’s money map...";
+  try {
+    const data = await apiRequest("/api/production/money-map");
+    els.productionOutput.innerHTML = renderMoneyMap(data);
+  } catch (error) {
+    els.productionOutput.textContent = `Money map failed: ${error.message}`;
+  }
+}
+
+async function runUnderwritingNavigator() {
+  els.productionOutput.textContent = "Reviewing field-underwriting signals...";
+  try {
+    const data = await apiRequest("/api/underwriting/navigator", { method: "POST", body: JSON.stringify({ leadId: selectedLead()?.id, intake: { notes: els.underwritingNotes.value } }) });
+    els.productionOutput.innerHTML = renderUnderwritingNavigator(data);
+  } catch (error) {
+    els.productionOutput.textContent = `Underwriting navigator failed: ${error.message}`;
+  }
+}
+
+async function buildProtectionBlueprint() {
+  els.productionOutput.textContent = "Building client protection blueprint...";
+  try {
+    const data = await apiRequest("/api/protection/blueprint", {
+      method: "POST",
+      body: JSON.stringify({
+        leadId: selectedLead()?.id,
+        household: {
+          mortgageBalance: numberValue("mortgageBalance"),
+          annualIncome: numberValue("incomeReplacement"),
+          incomeYears: 5,
+          finalExpense: numberValue("finalExpense"),
+          debt: 15000,
+          existingCoverage: numberValue("existingCoverage")
+        }
+      })
+    });
+    els.productionOutput.innerHTML = renderProtectionBlueprint(data);
+  } catch (error) {
+    els.productionOutput.textContent = `Protection blueprint failed: ${error.message}`;
+  }
+}
+
+async function loadPlacementCommand() {
+  els.productionOutput.textContent = "Loading placement and persistency command center...";
+  try {
+    const data = await apiRequest("/api/placement/command-center");
+    els.productionOutput.innerHTML = renderPlacementCommand(data);
+  } catch (error) {
+    els.productionOutput.textContent = `Placement command failed: ${error.message}`;
+  }
+}
+
+async function runSalesCallCoach() {
+  els.productionOutput.textContent = "Coaching the selected call...";
+  try {
+    const data = await apiRequest("/api/sales/coach", { method: "POST", body: JSON.stringify({ leadId: selectedLead()?.id, notes: els.salesCoachNotes.value }) });
+    els.productionOutput.innerHTML = renderSalesCoach(data);
+  } catch (error) {
+    els.productionOutput.textContent = `Sales coach failed: ${error.message}`;
+  }
+}
+
 function renderMetrics() {  els.metricTotal.textContent = state.leads.length;
   els.metricHot.textContent = state.leads.filter((lead) => lead.score >= 80 && lead.status !== "Appointment set").length;
   els.metricAppointments.textContent = state.leads.filter((lead) => lead.status === "Appointment set").length;
   els.metricApproval.textContent = state.leads.filter((lead) => lead.status === "Needs approval" || lead.status === "Hot").length;
+}
+
+
+
+function pipelineStageFor(lead) {
+  const status = String(lead.status || "");
+  if (/placed|policy placed/i.test(status)) return "Placed";
+  if (/issued|application|submitted/i.test(status)) return "Application";
+  if (/appointment/i.test(status)) return "Appointment";
+  if (/no-show/i.test(status)) return "No-show rescue";
+  if (/approved|ready/i.test(status)) return "Approved follow-up";
+  if (Number(lead.score || 0) >= 80 || /hot/i.test(status)) return "Hot lead";
+  return "New / nurture";
+}
+
+function pipelinePremiumFor(lead) {
+  if (lead.annualPremium) return Number(lead.annualPremium || 0);
+  if (/mortgage/i.test(`${lead.product} ${lead.source}`)) return 1800;
+  if (/final expense/i.test(`${lead.product} ${lead.source}`)) return 900;
+  if (/term/i.test(`${lead.product}`)) return 1200;
+  return 1000;
+}
+
+function renderPipelineTracker() {
+  if (!els.pipelineSummary || !els.pipelineColumns || !els.pipelineFollowups) return;
+  const stages = ["Hot lead", "No-show rescue", "Approved follow-up", "Appointment", "Application", "Placed", "New / nurture"];
+  const grouped = Object.fromEntries(stages.map((stage) => [stage, []]));
+  state.leads.forEach((lead) => {
+    const stage = pipelineStageFor(lead);
+    grouped[stage] = grouped[stage] || [];
+    grouped[stage].push(lead);
+  });
+  const premiumOpen = state.leads
+    .filter((lead) => !/placed/i.test(lead.status || ""))
+    .reduce((sum, lead) => sum + pipelinePremiumFor(lead), 0);
+  const dueToday = state.leads.filter((lead) => Number(lead.score || 0) >= 75 && !/Appointment set|Policy placed/i.test(lead.status || "")).length;
+  const booked = grouped.Appointment?.length || 0;
+  const placed = grouped.Placed?.length || 0;
+  els.pipelineMode.textContent = state.metrics?.storage?.provider === "postgres" ? "Postgres CRM" : "CRM pipeline";
+  els.pipelineSummary.innerHTML = [
+    ["Open premium opportunity", formatCurrency(premiumOpen), "Estimated annual premium in open pipeline"],
+    ["Due today", String(dueToday), "Hot leads/no-shows needing a touch"],
+    ["Booked", String(booked), "Appointments to confirm and prep"],
+    ["Placed", String(placed), "Won policies tracked in pipeline"]
+  ].map(([label, value, help]) => `<div><span>${escapeHTML(label)}</span><strong>${escapeHTML(value)}</strong><em>${escapeHTML(help)}</em></div>`).join("");
+  els.pipelineColumns.innerHTML = stages.map((stage) => {
+    const leads = grouped[stage] || [];
+    const value = leads.reduce((sum, lead) => sum + pipelinePremiumFor(lead), 0);
+    return `<article class="pipeline-stage"><span>${escapeHTML(stage)}</span><strong>${leads.length}</strong><em>${formatCurrency(value)} est.</em></article>`;
+  }).join("");
+  const followups = state.leads
+    .filter((lead) => !/Appointment set|Policy placed/i.test(lead.status || ""))
+    .sort((a, b) => Number(b.score || 0) - Number(a.score || 0))
+    .slice(0, 6);
+  els.pipelineFollowups.innerHTML = followups.map((lead) => `<button class="pipeline-followup" type="button" data-id="${escapeHTML(lead.id)}"><strong>${escapeHTML(lead.name)}</strong><span>${escapeHTML(pipelineStageFor(lead))} · score ${Number(lead.score || 0)}</span><small>${escapeHTML(lead.nextAction || "Follow up")}</small></button>`).join("") || "<p>No urgent follow-ups. Import leads or log new dispositions.</p>";
+}
+
+
+function scheduleTypeFor(lead) {
+  const text = `${lead.status || ""} ${lead.nextAction || ""} ${lead.notes || ""}`;
+  if (/appointment|confirm/i.test(text)) return "Appointment confirmation";
+  if (/no-show|missed/i.test(text)) return "No-show recovery";
+  if (/callback|call back/i.test(text)) return "Callback";
+  if (/policy|delivery|payment/i.test(text)) return "Policy follow-up";
+  return "Lead follow-up";
+}
+
+function schedulePriorityFor(lead) {
+  if (/Appointment set/i.test(lead.status || "")) return 1;
+  if (/No-show/i.test(lead.status || "")) return 2;
+  if (Number(lead.score || 0) >= 80) return 3;
+  return 4;
+}
+
+function renderScheduleBoard() {
+  if (!els.scheduleSummary || !els.scheduleList) return;
+  const scheduleItems = state.leads
+    .filter((lead) => !/Policy placed|Do not contact/i.test(lead.status || ""))
+    .sort((a, b) => schedulePriorityFor(a) - schedulePriorityFor(b) || Number(b.score || 0) - Number(a.score || 0))
+    .slice(0, 8)
+    .map((lead, index) => ({ lead, type: scheduleTypeFor(lead), block: index < 3 ? "Morning call block" : index < 6 ? "Afternoon follow-up" : "End-of-day closeout" }));
+  const appointments = scheduleItems.filter((item) => /appointment/i.test(item.type)).length;
+  const callbacks = scheduleItems.filter((item) => /callback|follow-up/i.test(item.type)).length;
+  const rescues = scheduleItems.filter((item) => /no-show/i.test(item.type)).length;
+  els.scheduleMode.textContent = `${scheduleItems.length} due`;
+  els.scheduleSummary.innerHTML = [
+    ["Appointments", appointments, "Confirm and prep"],
+    ["Callbacks/follow-ups", callbacks, "Touch today"],
+    ["No-show rescues", rescues, "Recover fast"],
+    ["Closeout", scheduleItems.length, "Log outcomes"]
+  ].map(([label, value, help]) => `<div><span>${escapeHTML(label)}</span><strong>${value}</strong><em>${escapeHTML(help)}</em></div>`).join("");
+  els.scheduleList.innerHTML = scheduleItems.map(({ lead, type, block }) => `<button class="schedule-item" type="button" data-id="${escapeHTML(lead.id)}"><strong>${escapeHTML(block)}</strong><span>${escapeHTML(type)} · ${escapeHTML(lead.name)} · score ${Number(lead.score || 0)}</span><small>${escapeHTML(lead.nextAction || "Follow up and log outcome")}</small></button>`).join("") || "<p>No scheduled pipeline actions yet. Import leads or create appointments.</p>";
+}
+
+function renderCampaignAutopilot() {
+  const lead = selectedLead();
+  const playbooks = state.campaignLibrary.playbooks?.length ? state.campaignLibrary.playbooks : [
+    { id: "speed-to-lead", name: "New Lead Speed-to-Lead", sequence: [] },
+    { id: "no-show-recovery", name: "No-Show Recovery", sequence: [] },
+    { id: "think-about-it", name: "Think-About-It Follow-up", sequence: [] },
+    { id: "policy-delivery", name: "Policy Delivery + Referral", sequence: [] }
+  ];
+  const recommended = recommendedPlaybookId(lead);
+  if (els.campaignPlaybook) {
+    els.campaignPlaybook.innerHTML = playbooks.map((playbook) => `<option value="${escapeHTML(playbook.id)}">${escapeHTML(playbook.name)}</option>`).join("");
+    els.campaignPlaybook.value = playbooks.some((playbook) => playbook.id === recommended) ? recommended : playbooks[0]?.id;
+  }
+  const dispositions = state.campaignLibrary.dispositions?.length ? state.campaignLibrary.dispositions : ["No answer", "Callback", "Booked", "No-show", "Think about it", "Not now", "Application submitted", "Policy issued", "Policy placed", "Payment issue"];
+  if (els.dispositionButtons) {
+    els.dispositionButtons.innerHTML = dispositions.map((disposition) => `<button class="btn disposition-btn" data-disposition="${escapeHTML(disposition)}" type="button">${escapeHTML(disposition)}</button>`).join("");
+  }
+  if (els.autopilotOutput) {
+    const history = (lead?.dispositionHistory || []).slice(-2).map((item) => `<li>${escapeHTML(item.disposition)} → ${escapeHTML(item.status)} (${escapeHTML(item.timestamp)})</li>`).join("");
+    els.autopilotOutput.innerHTML = history ? `<strong>Recent dispositions</strong><ul>${history}</ul>` : "Select a disposition to trigger the right follow-up workflow.";
+  }
+}
+
+function recommendedPlaybookId(lead) {
+  if (!lead) return "speed-to-lead";
+  const text = `${lead.status} ${lead.product} ${lead.notes}`;
+  if (/no-show/i.test(text)) return "no-show-recovery";
+  if (/think|spouse|partner/i.test(text)) return "think-about-it";
+  if (/issued|placed|application/i.test(text)) return "policy-delivery";
+  return "speed-to-lead";
+}
+
+function campaignPreviewHTML(payload) {
+  const playbook = payload.playbook || {};
+  return `
+    <strong>${escapeHTML(playbook.name || "Campaign sequence")}</strong>
+    <p>${escapeHTML(playbook.goal || "Approved sequence preview.")}</p>
+    <h3>Sequence</h3>
+    <ul>${(playbook.sequence || []).map((step) => `<li>Day ${step.day} · ${escapeHTML(step.channel)} — ${escapeHTML(step.action)}</li>`).join("")}</ul>
+    <h3>Controls</h3>
+    <ul>${(payload.complianceChecks || []).map((check) => `<li>${escapeHTML(check)}</li>`).join("")}</ul>
+    <p><strong>Next best action:</strong> ${escapeHTML(payload.nextBestAction || "Log disposition and follow approved sequence.")}</p>
+  `;
+}
+
+async function previewSelectedCampaign() {
+  const lead = selectedLead();
+  if (!lead) return;
+  try {
+    const payload = await apiRequest(`/api/leads/${lead.id}/campaign-preview`, { method: "POST", body: JSON.stringify({ playbookId: els.campaignPlaybook.value }) });
+    els.autopilotOutput.innerHTML = campaignPreviewHTML(payload);
+  } catch (error) {
+    els.autopilotOutput.textContent = `Campaign preview failed: ${error.message}`;
+  }
+}
+
+async function logDisposition(disposition) {
+  const lead = selectedLead();
+  if (!lead) return;
+  try {
+    const payload = await apiRequest(`/api/leads/${lead.id}/disposition`, { method: "POST", body: JSON.stringify({ disposition }) });
+    state.owner = payload.owner || state.owner;
+    els.autopilotOutput.innerHTML = `<strong>Disposition logged: ${escapeHTML(disposition)}</strong><p>Sequence created: ${escapeHTML(payload.sequence?.playbookName || "Workflow sequence")} · ${escapeHTML(payload.sequence?.approvalStatus || "Needs approval")}</p><p>Task created: ${escapeHTML(payload.task?.title || "Next action task")}</p>${campaignPreviewHTML(payload.campaignPreview || {})}`;
+    render();
+  } catch (error) {
+    els.autopilotOutput.textContent = `Disposition failed: ${error.message}`;
+  }
+}
+
+
+function workflowQueueHTML(workflow) {
+  const sequences = workflow.activeSequences || [];
+  const tasks = workflow.tasks || [];
+  return `
+    <strong>Sequence activation state</strong>
+    <div class="report-grid">
+      <div class="report-card"><span>Needs approval</span><strong>${workflow.metrics?.sequencesNeedingApproval || 0}</strong></div>
+      <div class="report-card"><span>Due tasks</span><strong>${workflow.metrics?.dueTasks || 0}</strong></div>
+      <div class="report-card"><span>Pending tasks</span><strong>${workflow.metrics?.pendingApprovalTasks || 0}</strong></div>
+      <div class="report-card"><span>Completed</span><strong>${workflow.metrics?.completedTasks || 0}</strong></div>
+    </div>
+    <h3>Active sequences</h3>
+    <ul>${sequences.slice(-5).map((sequence) => `<li><strong>${escapeHTML(sequence.playbookName)}</strong> · ${escapeHTML(sequence.leadName)} · ${escapeHTML(sequence.status)} · next ${escapeHTML(sequence.channel || "—")} ${escapeHTML(sequence.nextDueDate || "")}</li>`).join("") || "<li>No active sequences yet. Log a disposition first.</li>"}</ul>
+    <h3>Task queue</h3>
+    <ul>${tasks.filter((task) => task.status !== "Completed").slice(0, 8).map((task) => `<li><strong>${escapeHTML(task.channel)}</strong> · ${escapeHTML(task.leadName)} · ${escapeHTML(task.status)} · due ${escapeHTML(task.dueDate)}<br><small>${escapeHTML(task.title)}</small></li>`).join("") || "<li>No open tasks yet.</li>"}</ul>
+  `;
+}
+
+async function loadWorkflowQueue() {
+  try {
+    const payload = await apiRequest("/api/workflows");
+    state.workflow = payload;
+    els.autopilotOutput.innerHTML = workflowQueueHTML(payload);
+  } catch (error) {
+    els.autopilotOutput.textContent = `Workflow queue failed: ${error.message}`;
+  }
+}
+
+function renderProductScripts() {
+  if (!els.productScriptSelect) return;
+  const products = state.scriptLibrary.products?.length ? state.scriptLibrary.products : [
+    { id: "mortgage-protection", name: "Mortgage Protection" },
+    { id: "final-expense", name: "Final Expense" },
+    { id: "term-life", name: "Term Life" },
+    { id: "whole-life", name: "Whole Life" }
+  ];
+  els.productScriptSelect.innerHTML = products.map((product) => `<option value="${escapeHTML(product.id)}">${escapeHTML(product.name)}</option>`).join("");
+}
+
+function currentProductId() {
+  return els.productScriptSelect?.value || "mortgage-protection";
+}
+
+function objectionButtonsHTML() {
+  const objections = state.scriptLibrary.objections?.length ? state.scriptLibrary.objections : ["Not interested", "Too expensive", "I already have coverage", "I need to talk to spouse", "Call me later"];
+  return `<div class="objection-row">${objections.map((item) => `<button class="objection-chip" data-objection="${escapeHTML(item)}" type="button">${escapeHTML(item)}</button>`).join("")}</div>`;
+}
+
+function dialerQueueHTML(payload) {
+  const rows = (payload.queue || []).slice(0, 8).map((item) => `<div class="resource-item"><span>${escapeHTML(item.leadName)} · score ${item.score} · ${escapeHTML(item.status)}</span><p>${escapeHTML(item.objective)}</p><p>${escapeHTML(item.nextBestAction)}</p></div>`).join("");
+  return `<strong>AI Dialer Queue · ${payload.metrics?.callableLeads || 0} callable leads</strong><p>Voice: ${escapeHTML(payload.voice?.mode || "not-configured")} · ${escapeHTML(payload.voice?.safetyNote || "Live voice remains gated.")}</p>${rows}<h3>Dialer coaching</h3><ul>${(payload.coaching || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
+}
+
+async function loadDialerQueue() {
+  try {
+    const payload = await apiRequest("/api/dialer/queue");
+    const html = dialerQueueHTML(payload);
+    els.autopilotOutput.innerHTML = html;
+    if (els.dialerPanelOutput) els.dialerPanelOutput.innerHTML = html;
+  } catch (error) {
+    els.autopilotOutput.textContent = `Dialer queue failed: ${error.message}`;
+  }
+}
+
+async function showObjectionButtons() {
+  els.dialerPanelOutput.innerHTML = `<div class="dialer-live-card"><span>Objection assist</span><h3>Tap the objection you hear</h3><p>Use these during the call. The response changes based on the product selected above.</p>${objectionButtonsHTML()}</div>`;
+}
+
+async function handleObjection(objection) {
+  const lead = selectedLead();
+  try {
+    const payload = await apiRequest("/api/scripts/objection-response", { method: "POST", body: JSON.stringify({ leadId: lead?.id, productId: currentProductId(), objection }) });
+    els.dialerPanelOutput.innerHTML = `<div class="dialer-live-card"><span>${escapeHTML(payload.product.name)} objection</span><h3>${escapeHTML(payload.objection)}</h3><p><strong>Say this:</strong> ${escapeHTML(payload.response)}</p><p><strong>Pivot:</strong> ${escapeHTML(payload.pivotQuestion)}</p><p><strong>Next:</strong> ${escapeHTML(payload.nextAction)}</p><p class="dialer-safe">${escapeHTML((payload.compliance || []).join(" "))}</p>${objectionButtonsHTML()}</div>`;
+  } catch (error) {
+    els.dialerPanelOutput.textContent = `Objection assist failed: ${error.message}`;
+  }
+}
+
+async function powerDialNext() {
+  try {
+    const payload = await apiRequest("/api/dialer/next-best");
+    if (payload.next?.leadId) {
+      state.selectedId = payload.next.leadId;
+      save();
+    }
+    const brief = payload.brief || {};
+    const product = brief.productScript?.product || {};
+    els.dialerPanelOutput.innerHTML = `<div class="dialer-live-card"><span>Next best call · ${escapeHTML(product.name || "Product script")}</span><h3>${escapeHTML(brief.leadName || "No callable lead")}</h3><p>${escapeHTML(payload.command || "No command available.")}</p><p><strong>Product explained:</strong> ${escapeHTML(brief.productScript?.bridge || "Select a product script for product-specific positioning.")}</p><p><strong>Opener:</strong> ${escapeHTML(brief.opener || "")}</p><ul>${(brief.discoveryQuestions || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul><p class="dialer-safe">${escapeHTML(brief.complianceReminder || "")}</p>${objectionButtonsHTML()}</div>`;
+    render();
+  } catch (error) {
+    els.dialerPanelOutput.textContent = `Power dialer failed: ${error.message}`;
+  }
+}
+
+async function loadOldLeadSprint() {
+  try {
+    const sprint = await apiRequest("/api/dialer/revival-sprint?leadSpend=600&ageMonths=10");
+    els.dialerPanelOutput.innerHTML = `<div class="dialer-live-card"><span>${escapeHTML(sprint.mode)}</span><h3>${formatCurrency(sprint.forecast.projectedCommission)} projected recovery</h3><p>${sprint.leadsToWork} callable old leads · ${formatCurrency(sprint.leadSpend)} sunk lead spend · break-even target ${sprint.forecast.breakEvenPolicies} placed policy/policies.</p><div class="report-grid"><div class="report-card"><span>Connects</span><strong>${sprint.forecast.connects}</strong></div><div class="report-card"><span>Appointments</span><strong>${sprint.forecast.appointments}</strong></div><div class="report-card"><span>Shows</span><strong>${sprint.forecast.shows}</strong></div><div class="report-card"><span>Placed</span><strong>${sprint.forecast.placedPolicies}</strong></div></div><h3>7-day sprint</h3><ul>${sprint.sprint.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul><p class="dialer-safe">${escapeHTML(sprint.compliance.join(" "))}</p></div>`;
+  } catch (error) {
+    els.dialerPanelOutput.textContent = `Old-lead sprint failed: ${error.message}`;
+  }
+}
+
+async function logSelectedCallOutcome(outcome) {
+  const lead = selectedLead();
+  if (!lead) return;
+  try {
+    const payload = await apiRequest(`/api/leads/${lead.id}/call-outcome`, { method: "POST", body: JSON.stringify({ outcome, notes: `Logged from power dialer: ${outcome}`, actor: "crm-user" }) });
+    applyServerState(payload);
+    els.dialerPanelOutput.innerHTML = `<strong>Outcome logged:</strong> ${escapeHTML(payload.call.outcome)} for ${escapeHTML(payload.lead.name)}<p>Next task: ${escapeHTML(payload.task.title)}</p>`;
+    render();
+  } catch (error) {
+    els.dialerPanelOutput.textContent = `Call outcome failed: ${error.message}`;
+  }
+}
+
+async function loadCallBrief() {
+  const lead = selectedLead();
+  if (!lead) return;
+  try {
+    const brief = await apiRequest(`/api/leads/${lead.id}/call-brief`);
+    els.autopilotOutput.innerHTML = `<strong>Call brief for ${escapeHTML(brief.leadName)}</strong><p><strong>Objective:</strong> ${escapeHTML(brief.objective)}</p><p><strong>Opener:</strong> ${escapeHTML(brief.opener)}</p><h3>Questions</h3><ul>${brief.discoveryQuestions.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul><p><strong>Likely objection:</strong> ${escapeHTML(brief.likelyObjection)}</p><p>${escapeHTML(brief.complianceReminder)}</p>`;
+  } catch (error) {
+    els.autopilotOutput.textContent = `Call brief failed: ${error.message}`;
+  }
+}
+
+async function dialLiveTwilioCall() {
+  const lead = selectedLead();
+  if (!lead) return;
+  try {
+    const payload = await apiRequest(`/api/leads/${lead.id}/dial-live`, { method: "POST", body: JSON.stringify({ approved: true, actor: "crm-user" }) });
+    els.autopilotOutput.innerHTML = `<strong>Live Twilio call started:</strong> ${escapeHTML(payload.call.status)} · ${escapeHTML(payload.call.twilioSid || "pending")}`;
+  } catch (error) {
+    els.autopilotOutput.textContent = `Live dial blocked: ${error.message}`;
+  }
+}
+
+async function approveActiveSequence() {
+  const sequenceId = state.activeSequenceId || state.workflow.activeSequences?.find((sequence) => sequence.status === "Needs approval")?.id;
+  if (!sequenceId) {
+    els.autopilotOutput.textContent = "No sequence needs approval yet. Log a disposition first.";
+    return;
+  }
+  try {
+    let payload;
+    for (const role of ["agent", "manager", "compliance"]) {
+      payload = await apiRequest(`/api/sequences/${sequenceId}/approve`, { method: "POST", body: JSON.stringify({ role, actor: `demo-${role}` }) });
+    }
+    state.workflow = payload.workflow;
+    els.autopilotOutput.innerHTML = `<strong>Sequence fully approved.</strong>${workflowQueueHTML(payload.workflow)}`;
+  } catch (error) {
+    els.autopilotOutput.textContent = `Sequence approval failed: ${error.message}`;
+  }
+}
+
+async function exportIntegrationJob() {
+  try {
+    const payload = await apiRequest("/api/integrations/google-sheets/export", { method: "POST", body: JSON.stringify({ records: "active sequences and task queue" }) });
+    els.autopilotOutput.innerHTML = `<strong>Integration export staged:</strong> ${escapeHTML(payload.exportJob.provider)} · ${escapeHTML(payload.exportJob.status)}<p>${escapeHTML(payload.note || "")}</p>`;
+  } catch (error) {
+    els.autopilotOutput.textContent = `Integration export failed: ${error.message}`;
+  }
+}
+
+
+function messageDeskHTML(payload) {
+  const messaging = payload.messaging || state.messaging || {};
+  const message = payload.message;
+  const appointment = payload.appointment;
+  return `
+    <strong>Internal AI Texting + Booking Desk</strong>
+    ${message ? `<p><strong>${escapeHTML(message.channel)} draft:</strong> ${escapeHTML(message.text)}</p><p>Status: ${escapeHTML(message.status)}${message.blockedReasons?.length ? ` · Blocked: ${escapeHTML(message.blockedReasons.join(" "))}` : ""}</p>` : ""}
+    ${appointment ? `<p><strong>Appointment booked:</strong> ${escapeHTML(appointment.label)} · ${escapeHTML(appointment.status)}</p>` : ""}
+    <div class="report-grid">
+      <div class="report-card"><span>Ready drafts</span><strong>${messaging.metrics?.readyDrafts || 0}</strong></div>
+      <div class="report-card"><span>Sent internal</span><strong>${messaging.metrics?.sentInternal || 0}</strong></div>
+      <div class="report-card"><span>Inbound</span><strong>${messaging.metrics?.inbound || 0}</strong></div>
+      <div class="report-card"><span>Booked</span><strong>${messaging.metrics?.bookedAppointments || 0}</strong></div>
+    </div>
+    <p>Twilio: ${escapeHTML(messaging.twilio?.mode || "not-configured")} · ${escapeHTML(messaging.twilio?.safetyNote || "Live SMS remains gated.")}</p>
+  `;
+}
+
+async function draftClientText() {
+  const lead = selectedLead();
+  if (!lead) return;
+  try {
+    const payload = await apiRequest(`/api/leads/${lead.id}/message-draft`, { method: "POST", body: JSON.stringify({ intent: lead.status === "No-show" ? "no-show" : "appointment", sequenceId: state.activeSequenceId || "" }) });
+    els.autopilotOutput.innerHTML = messageDeskHTML(payload);
+  } catch (error) {
+    els.autopilotOutput.textContent = `Message draft failed: ${error.message}`;
+  }
+}
+
+async function sendInternalText() {
+  if (!state.activeMessageId) {
+    els.autopilotOutput.textContent = "Draft a client text first.";
+    return;
+  }
+  try {
+    const payload = await apiRequest(`/api/messages/${state.activeMessageId}/send`, { method: "POST", body: JSON.stringify({ approved: true, actor: "crm-user" }) });
+    els.autopilotOutput.innerHTML = messageDeskHTML(payload);
+  } catch (error) {
+    els.autopilotOutput.textContent = `Internal send blocked: ${error.message}`;
+  }
+}
+
+async function sendLiveTwilioText() {
+  if (!state.activeMessageId) {
+    els.autopilotOutput.textContent = "Draft a client text first.";
+    return;
+  }
+  try {
+    const payload = await apiRequest(`/api/messages/${state.activeMessageId}/send-live`, { method: "POST", body: JSON.stringify({ approved: true, actor: "crm-user" }) });
+    els.autopilotOutput.innerHTML = messageDeskHTML(payload);
+  } catch (error) {
+    els.autopilotOutput.textContent = `Live Twilio send blocked: ${error.message}`;
+  }
+}
+
+async function simulateClientReplyAndBook() {
+  const lead = selectedLead();
+  if (!lead) return;
+  try {
+    const inbound = await apiRequest(`/api/leads/${lead.id}/inbound-message`, { method: "POST", body: JSON.stringify({ text: "Yes, tomorrow evening works for me." }) });
+    const slots = await apiRequest("/api/appointments/slots");
+    const slotId = slots.slots?.find((slot) => slot.status === "open")?.id;
+    const booked = await apiRequest(`/api/leads/${lead.id}/book-appointment`, { method: "POST", body: JSON.stringify({ slotId, actor: "crm-user" }) });
+    els.autopilotOutput.innerHTML = `${messageDeskHTML(inbound)}${messageDeskHTML(booked)}`;
+    render();
+  } catch (error) {
+    els.autopilotOutput.textContent = `Reply/booking simulation failed: ${error.message}`;
+  }
 }
 
 function renderCalculators() {
@@ -605,6 +1481,7 @@ function renderDetail() {
   els.checkClaims.checked = false;
   els.complianceReview.textContent = "Draft review will appear here.";
   renderRecommendedTool();
+  renderCampaignAutopilot();
   updateApprovalState();
 }
 
@@ -813,10 +1690,40 @@ async function resetDemo() {
 function render() {
   renderEnterprise();
   renderMetrics();
+  renderPipelineTracker();
+  renderScheduleBoard();
   renderCalculators();
   renderRows();
   renderDetail();
   renderResources();
+  renderProductScripts();
+  renderLog();
+}
+
+
+
+els.scheduleList?.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-id]");
+  if (!button) return;
+  state.selectedId = button.dataset.id;
+  save();
+  render();
+  document.getElementById("leadRows")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+els.pipelineFollowups?.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-id]");
+  if (!button) return;
+  state.selectedId = button.dataset.id;
+  save();
+  render();
+  document.getElementById("leadRows")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+els.crmLeadForm?.addEventListener("submit", addCrmLead);
+els.loadSelectedLead?.addEventListener("click", loadSelectedLeadIntoForm);
+els.saveSelectedLead?.addEventListener("click", saveSelectedCrmLead);
+els.clearCrmForm?.addEventListener("click", clearCrmLeadForm);
   renderLog();
 }
 
@@ -829,6 +1736,33 @@ els.rows.addEventListener("click", (event) => {
 });
 els.search.addEventListener("input", renderRows);
 els.statusFilter.addEventListener("change", renderRows);
+els.previewCampaign?.addEventListener("click", previewSelectedCampaign);
+els.loadWorkflowQueue?.addEventListener("click", loadWorkflowQueue);
+els.loadDialerQueue?.addEventListener("click", loadDialerQueue);
+els.dialerRefresh?.addEventListener("click", loadDialerQueue);
+els.powerDialNext?.addEventListener("click", powerDialNext);
+els.showObjections?.addEventListener("click", showObjectionButtons);
+els.dialerPanelOutput?.addEventListener("click", (event) => {
+  const button = event.target.closest(".objection-chip");
+  if (button) handleObjection(button.dataset.objection);
+});
+els.oldLeadSprint?.addEventListener("click", loadOldLeadSprint);
+els.dialerPanelOutput?.closest(".dialer-command")?.addEventListener("click", (event) => {
+  const button = event.target.closest(".outcome-btn");
+  if (button) logSelectedCallOutcome(button.dataset.callOutcome);
+});
+els.callBrief?.addEventListener("click", loadCallBrief);
+els.dialLiveTwilio?.addEventListener("click", dialLiveTwilioCall);
+els.approveActiveSequence?.addEventListener("click", approveActiveSequence);
+els.exportIntegrationJob?.addEventListener("click", exportIntegrationJob);
+els.draftClientText?.addEventListener("click", draftClientText);
+els.sendInternalText?.addEventListener("click", sendInternalText);
+els.sendLiveTwilio?.addEventListener("click", sendLiveTwilioText);
+els.simulateClientReply?.addEventListener("click", simulateClientReplyAndBook);
+els.dispositionButtons?.addEventListener("click", (event) => {
+  const button = event.target.closest(".disposition-btn");
+  if (button) logDisposition(button.dataset.disposition);
+});
 [els.checkConsent, els.checkHuman, els.checkClaims].forEach((checkbox) => checkbox.addEventListener("change", updateApprovalState));
 els.approveDraft.addEventListener("click", approveDraft);
 els.markAppointment.addEventListener("click", markAppointment);
@@ -836,6 +1770,13 @@ els.reviewDraftCompliance.addEventListener("click", reviewDraftCompliance);
 els.clearLog.addEventListener("click", () => { state.log = []; save(); renderLog(); });
 els.exportLog.addEventListener("click", exportLog);
 els.resetDemo.addEventListener("click", resetDemo);
+els.loadOwnerTower?.addEventListener("click", loadOwnerTower);
+els.ownerDailyReport?.addEventListener("click", () => loadOwnerReport("daily"));
+els.ownerWeeklyReport?.addEventListener("click", () => loadOwnerReport("weekly"));
+els.rescueQueue?.addEventListener("click", (event) => {
+  const button = event.target.closest(".rescue-reassign");
+  if (button) reassignRescueLead(button.dataset.leadId);
+});
 els.previewImport.addEventListener("click", previewImport);
 els.commitImport.addEventListener("click", commitImport);
 els.rescoreLeads.addEventListener("click", rescoreLeads);
@@ -845,6 +1786,15 @@ els.pilotReport.addEventListener("click", generatePilotReport);
 els.fullReport.addEventListener("click", loadFullReport);
 els.sourceAnalysis.addEventListener("click", loadSourceAnalysis);
 els.agentSuccessPlan.addEventListener("click", loadAgentSuccessPlan);
+els.complianceCommand?.addEventListener("click", loadComplianceCommand);
+els.roiActionPlan?.addEventListener("click", loadRoiActionPlan);
+els.loadMoneyMap.addEventListener("click", loadDailyMoneyMap);
+els.successLock?.addEventListener("click", loadSuccessLock);
+els.refreshMoneyMap.addEventListener("click", loadDailyMoneyMap);
+els.runUnderwriting.addEventListener("click", runUnderwritingNavigator);
+els.buildBlueprint.addEventListener("click", buildProtectionBlueprint);
+els.loadPlacement.addEventListener("click", loadPlacementCommand);
+els.runSalesCoach.addEventListener("click", runSalesCallCoach);
 els.askCalculator.addEventListener("click", askCalculatorCoach);
 els.startCalculatorVoice.addEventListener("click", startCalculatorVoiceInput);
 els.calculatorInputs.forEach((input) => input?.addEventListener("input", renderCalculators));
@@ -853,6 +1803,7 @@ document.querySelectorAll("[data-resource-tab]").forEach((button) => {
     state.resourceTab = button.dataset.resourceTab;
     document.querySelectorAll("[data-resource-tab]").forEach((tab) => tab.classList.toggle("active", tab === button));
     renderResources();
+  renderProductScripts();
   });
 });
 els.copilotForm.addEventListener("submit", (event) => {
@@ -871,6 +1822,10 @@ els.toggleCopilot.addEventListener("click", () => {
   els.toggleCopilot.setAttribute("aria-expanded", String(!collapsed));
 });
 
+els.loginButton?.addEventListener("click", login);
+els.logoutButton?.addEventListener("click", logout);
+
+loadAuthStatus();
 loadFromAPI().then(() => {
   render();
   askCopilot("next", "What is going on right now?");

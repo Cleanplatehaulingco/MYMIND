@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Revenue Atlas AI | Personal Command Center</title>
+    <meta name="description" content="Daily execution dashboard for my life insurance pipeline and book of business." />
     <title>Revenue Atlas AI | Founder Command Center</title>
     <meta name="description" content="Daily execution dashboard for the Revenue Atlas AI founding partner sprint." />
     <style>
@@ -72,6 +74,9 @@
       tr:last-child td { border-bottom: 0; }
       .status { color: #05111f; background: var(--accent); border-radius: 999px; padding: 4px 9px; font-size: 12px; font-weight: 850; display: inline-block; }
       .warn { color: #111827; background: var(--warn); }
+      .script-box { border: 1px solid rgba(94,234,212,.28); background: linear-gradient(135deg, rgba(94,234,212,.10), rgba(96,165,250,.08)); border-radius: 20px; padding: 18px; }
+      .script-box strong { color: var(--accent); }
+      .copy-block { color: var(--muted); background: rgba(7,17,31,.58); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 10px; }
       .footer { border-top: 1px solid var(--line); color: var(--muted); padding: 28px 0 42px; margin-top: 28px; }
       @media (max-width: 900px) {
         header { align-items: flex-start; flex-direction: column; }
@@ -81,6 +86,12 @@
   </head>
   <body>
     <header class="wrap">
+      <div class="brand">Revenue Atlas AI · Personal Command Center</div>
+      <nav class="nav">
+        <a class="button primary" href="app.html">Open CRM</a>
+        <a class="button" href="app.html#pipeline-tracker">Pipeline</a>
+        <a class="button" href="app.html#schedule-board">Schedule</a>
+        <a class="button" href="app.html#lead-pipeline">Leads</a>
       <div class="brand">Revenue Atlas AI · Founder Command Center</div>
       <nav class="nav">
         <a class="button" href="app.html">Product Prototype</a>
@@ -92,6 +103,9 @@
 
     <main>
       <section class="wrap hero">
+        <span class="pill">Current focus: protect my pipeline and book appointments daily</span>
+        <h1>Do not add distractions until today’s pipeline is worked.</h1>
+        <p>Use this page every morning to decide what matters today: call hot leads, recover no-shows, confirm appointments, track policy follow-ups, and protect my book of business.</p>
         <span class="pill">Current sprint: 3 paying founding clients in 30 days</span>
         <h1>Do not build more until the market proves the offer.</h1>
         <p>Use this page every morning to decide what matters today: contact agents, book calls, close founding partners, onboard cleanly, and measure appointment results.</p>
@@ -119,11 +133,30 @@
           <h2>Decision filter</h2>
           <p>Before doing any work, ask:</p>
           <ul>
+            <li>Does this move my pipeline forward today?</li>
+            <li>Does this make fulfillment safer or faster?</li>
+            <li>Does this create clean notes and proof of activity?</li>
             <li>Does this help get 3 paying founding clients?</li>
             <li>Does this make fulfillment safer or faster?</li>
             <li>Does this produce proof we can use to sell the next client?</li>
           </ul>
           <p>If the answer is no, park it.</p>
+        </article>
+      </section>
+
+
+      <section class="wrap section grid grid-3" aria-label="Conversion assets">
+        <article class="script-box">
+          <h3>Demo opener</h3>
+          <p class="copy-block">“Before I chase anything new, I need to see which old leads, no-shows, appointments, and policy follow-ups need action today.”</p>
+        </article>
+        <article class="script-box">
+          <h3>Money question</h3>
+          <p class="copy-block">“If we found 10 serious conversations from leads you already paid for, what would that be worth to your agency this month?”</p>
+        </article>
+        <article class="script-box">
+          <h3>Pilot close</h3>
+          <p class="copy-block">“Want us to import the first 250 leads, score them, draft approval-safe follow-up, and show you the weekly appointment report?”</p>
         </article>
       </section>
 
@@ -134,6 +167,8 @@
             <tr><th>Stage</th><th>Definition</th><th>Next action</th></tr>
           </thead>
           <tbody>
+            <tr><td><span class="status warn">Prospect</span></td><td>Lead matches my target profile but has not replied.</td><td>Send a short compliant follow-up and log the outcome.</td></tr>
+            <tr><td><span class="status warn">Interested</span></td><td>Replied, asked a question, or showed interest.</td><td>Book a short review call or schedule callback.</td></tr>
             <tr><td><span class="status warn">Prospect</span></td><td>Agent matches target profile but has not replied.</td><td>Send short message asking if they want the 3-minute demo.</td></tr>
             <tr><td><span class="status warn">Interested</span></td><td>Asked for demo or described old-lead problem.</td><td>Send demo, ask for 15-minute fit call.</td></tr>
             <tr><td><span class="status">Fit Call</span></td><td>Call is booked.</td><td>Diagnose stale leads, current follow-up, and value of extra appointments.</td></tr>
@@ -145,6 +180,12 @@
 
       <section class="wrap section grid grid-3">
         <article class="card">
+          <h3>Primary workflow</h3>
+          <p><strong>Personal Lead Revival Workflow</strong></p>
+          <p>Daily call blocks, follow-up notes, appointment setting, policy delivery, and weekly review.</p>
+        </article>
+        <article class="card">
+          <h3>Primary user</h3>
           <h3>Primary offer</h3>
           <p><strong>AI Lead Revival Sprint</strong></p>
           <p>$497 setup + $297/month for first 5 founding partners.</p>

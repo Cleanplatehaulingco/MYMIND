@@ -244,3 +244,255 @@ Returns:
 - `approvedLanguageAlternatives` — safer permission-based phrasing.
 
 The approval endpoint must reject high-risk draft language until it is rewritten and routed through licensed/compliance review.
+
+
+## Daily Production OS endpoints
+
+- `GET /api/production/money-map` — daily agent priorities, call blocks, target appointment math, suggested calls, and manager coaching.
+- `POST /api/underwriting/navigator` — accepts `{ leadId, intake }` and returns underwriting concerns, questions, documents, safe positioning, and blocked phrases.
+- `POST /api/protection/blueprint` — accepts `{ leadId, household }` and returns planning gap math, blueprint categories, call flow, client summary, and disclaimer.
+- `GET /api/placement/command-center` — returns active applications, at-risk placements, projected annual premium, commission at risk, pending cases, alerts, and persistency plays.
+- `POST /api/sales/coach` — accepts `{ leadId, notes }` and returns detected objection, call objective, safe opener, response ideas, discovery questions, after-call actions, and compliance notes.
+
+
+## Agency owner control
+
+```txt
+GET /api/owner/control-tower
+```
+
+Returns owner-level operating data: summary metrics, untouched hot-lead alerts, source ROI, rescue queue, agent controls, and daily/weekly report payloads.
+
+```txt
+GET /api/owner/report?cadence=daily|weekly
+```
+
+Returns an owner report with headline, wins, risks, and next actions.
+
+```txt
+POST /api/owner/rescue/:leadId/reassign
+```
+
+Body:
+
+```json
+{
+  "agentId": "agent-001"
+}
+```
+
+Reassigns a rescue lead, updates the lead next action, and appends an audit event.
+
+
+## Campaign Autopilot + Disposition Engine
+
+```txt
+GET /api/campaign-library
+```
+
+Returns campaign playbooks and supported call dispositions.
+
+```txt
+POST /api/leads/:id/campaign-preview
+```
+
+Body:
+
+```json
+{
+  "playbookId": "speed-to-lead"
+}
+```
+
+Returns the selected lead, campaign playbook, compliance checks, and next best action.
+
+```txt
+POST /api/leads/:id/disposition
+```
+
+Body:
+
+```json
+{
+  "disposition": "Booked"
+}
+```
+
+Updates lead status, score, last touch date, next action, disposition history, audit log, owner control tower, and returns the recommended campaign preview.
+
+
+## Sequence activation, task queue, approvals, and integrations
+
+```txt
+GET /api/workflows
+GET /api/tasks
+```
+
+Returns active sequence enrollments, workflow tasks, approval history, integration state, and workflow metrics.
+
+```txt
+POST /api/sequences/:id/approve
+```
+
+Body:
+
+```json
+{
+  "role": "agent",
+  "actor": "demo-agent"
+}
+```
+
+Approves a sequence for the role. Supported roles are `agent`, `manager`, and `compliance`. When all required roles approve, the sequence becomes `Active` and pending tasks become `Due`.
+
+```txt
+POST /api/tasks/:id/complete
+```
+
+Completes the current task, appends completion history, and creates the next task from the sequence playbook when another step exists.
+
+```txt
+GET /api/integrations
+POST /api/integrations/google-sheets/export
+POST /api/integrations/gohighlevel/export
+```
+
+Stages import/export integration jobs for Google Sheets and GoHighLevel. Live outbound SMS remains blocked until opt-out, DNC, quiet hours, consent, and approvals are production-ready.
+
+
+## Internal AI texting and appointment booking
+
+```txt
+GET /api/messaging/desk
+```
+
+Returns internal message drafts, sent-message simulation records, inbound replies, appointment records, open slots, and messaging metrics.
+
+```txt
+POST /api/leads/:id/message-draft
+```
+
+Creates a safe, permission-based client text draft for a lead. The draft includes compliance review and blocked reasons.
+
+```txt
+POST /api/messages/:id/send
+```
+
+Body:
+
+```json
+{
+  "approved": true,
+  "actor": "demo-agent"
+}
+```
+
+Simulates an internal send only after licensed-human approval, consent/source verification, contact path availability, active sequence requirements, and compliance review.
+
+```txt
+POST /api/leads/:id/inbound-message
+```
+
+Records a simulated inbound reply and detects booking intent or stop/unsubscribe intent.
+
+```txt
+GET /api/appointments/slots
+POST /api/leads/:id/book-appointment
+```
+
+Returns internal appointment slots and books a lead into an open slot, creating a confirmation task and audit event.
+
+
+## Compliance/legal and ROI command APIs
+
+### `GET /api/compliance/command-center`
+
+Returns the compliance/legal team model, live messaging readiness status, control states, review queue counts, and next legal actions required before live SMS or enterprise rollout.
+
+### `GET /api/roi/action-plan`
+
+Returns the next highest-ROI owner and agent actions, estimated commission opportunity, lead-level instructions, owner controls, and compliance notes.
+
+
+## Twilio live SMS adapter APIs
+
+### `GET /api/integrations/twilio/status`
+
+Returns whether Twilio credentials are configured, whether live SMS is enabled, the provider mode, required environment variables, and the safety note.
+
+### `POST /api/messages/:id/send-live`
+
+Attempts a gated live Twilio SMS send only when `TWILIO_LIVE_SMS_ENABLED=true`, Twilio credentials exist, the message has licensed-human approval, the lead is not suppressed, consent/source is verified, quiet-hours policy clears, and compliance review is not high risk.
+
+
+## AI-powered dialer APIs
+
+### `GET /api/dialer/queue`
+
+Returns the prioritized call queue, Twilio Voice status, callable lead metrics, and dialer coaching.
+
+### `GET /api/integrations/twilio/voice-status`
+
+Returns Twilio Voice configuration and live dialing readiness.
+
+### `GET /api/leads/:id/call-brief`
+
+Returns objective, opener, discovery questions, likely objection, compliance reminder, and next-best action for the selected lead.
+
+### `POST /api/leads/:id/dial-live`
+
+Attempts a gated Twilio Voice call only when credentials, explicit live enablement, consent/source, suppression, quiet-hours, and agent approval checks pass.
+
+### `POST /api/calls/:id/outcome`
+
+Logs the call outcome and updates the lead's next action.
+
+
+### `GET /api/dialer/next-best`
+
+Returns the next best callable lead, call brief, queue metrics, voice status, and owner-proof command for a power dial block.
+
+### `POST /api/leads/:id/call-outcome`
+
+Logs a manual/power-dial call outcome for a lead and creates the next task from that outcome.
+
+
+### `GET /api/dialer/revival-sprint?leadSpend=600&ageMonths=10`
+
+Returns a licensed-agent old-lead revival sprint with recovery forecast, break-even policy target, sprint plan, call block, and compliance notes.
+
+
+## New-agent success API
+
+### `GET /api/agent/success-lock`
+
+Returns the new-agent daily action plan, scoreboard targets, 14-day ramp, safe starter scripts, compliance guardrails, and manager coaching plan.
+
+
+## Call script and objection assist APIs
+
+### `GET /api/scripts/product-library`
+
+Returns product script options and supported objections for the dialer.
+
+### `POST /api/scripts/objection-response`
+
+Returns a product-specific objection response, pivot question, next action, and compliance reminders.
+
+## Storage and production hardening APIs
+
+### `GET /api/storage/status`
+
+Returns the active storage provider, readiness, durability, tenant-safety status, and warning language. `DB_PROVIDER=json` is demo/pilot mode. `DB_PROVIDER=postgres` uses the psql-backed core store adapter after the schema has been migrated.
+
+### `GET /api/healthz`
+
+Returns service health and includes the same storage status payload so Render and operators can see whether the service is running in JSON demo mode or pending Postgres mode.
+
+### `GET /api/status` / `GET /api/runtime/status`
+
+Returns runtime mode, storage status, and whether global live outreach is enabled.
+
+### `GET /api/storage-status` / `GET /storage/status`
+
+Aliases for `GET /api/storage/status` so browser/manual checks are easier during Render validation.

@@ -10,6 +10,14 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: APP_ENV
+        value: test
+      - key: LIVE_OUTREACH_ENABLED
+        value: false
+      - key: DATA_PATH
+        value: /var/data/store.json
+      - key: DB_PROVIDER
+        value: json
       - key: DATA_PATH
         value: /var/data/store.json
     disk:

@@ -7,6 +7,10 @@
     "start": "node server/index.js",
     "dev": "node server/index.js",
     "test": "node scripts/smoke-test.js",
+    "check": "node --check server/index.js && node --check server/storage.js && node --check assets/app.js && node --check scripts/smoke-test.js && node --check scripts/migrate-postgres.js && node --check scripts/postgres-smoke-test.js",
+    "deploy:check": "node scripts/verify-deploy-files.js",
+    "db:migrate": "node scripts/migrate-postgres.js",
+    "db:smoke": "node scripts/postgres-smoke-test.js"
     "check": "node --check server/index.js && node --check assets/app.js && node --check scripts/smoke-test.js",
     "deploy:check": "node scripts/verify-deploy-files.js"
   },

@@ -12,6 +12,10 @@
       "nextAction": "Call today + send short reactivation text",
       "notes": "Homeowner requested protection info after closing. Opened last two emails.",
       "consent": "Web form opt-in recorded",
+      "conversionBucket": "Recent mortgage protection inquiry with email engagement",
+      "assignedAgent": "agent-001",
+      "phone": "555-0101",
+      "email": "sarah@example.com"
       "conversionBucket": "Recent mortgage protection inquiry with email engagement"
     },
     {
@@ -26,6 +30,10 @@
       "nextAction": "Send value follow-up and ask if protection is still a priority",
       "notes": "Asked about burial cost coverage for spouse. No appointment yet.",
       "consent": "Vendor consent documentation pending review",
+      "conversionBucket": "Final expense inquiry with spouse context; blocked until source is reviewed",
+      "assignedAgent": "agent-002",
+      "phone": "555-0102",
+      "email": "james@example.com"
       "conversionBucket": "Final expense inquiry with spouse context; blocked until source is reviewed"
     },
     {
@@ -40,6 +48,10 @@
       "nextAction": "Send no-show recovery message with two calendar options",
       "notes": "Missed Saturday appointment. Has two kids and mortgage balance.",
       "consent": "Lead form opt-in recorded",
+      "conversionBucket": "No-show recovery: already agreed to an appointment once",
+      "assignedAgent": "agent-003",
+      "phone": "555-0103",
+      "email": "angela@example.com"
       "conversionBucket": "No-show recovery: already agreed to an appointment once"
     },
     {
@@ -54,6 +66,10 @@
       "nextAction": "Review compliance language before sending",
       "notes": "Interested in cash value discussion. Avoid performance claims.",
       "consent": "CRM source needs confirmation",
+      "conversionBucket": "Old CRM lead with detailed notes; needs consent/source cleanup first",
+      "assignedAgent": "agent-004",
+      "phone": "555-0104",
+      "email": "robert@example.com"
       "conversionBucket": "Old CRM lead with detailed notes; needs consent/source cleanup first"
     },
     {
@@ -68,6 +84,10 @@
       "nextAction": "Confirm appointment and send prep checklist",
       "notes": "Appointment booked for Thursday. Wants spouse included.",
       "consent": "Referral permission confirmed",
+      "conversionBucket": "Referral lead with appointment already set",
+      "assignedAgent": "agent-001",
+      "phone": "555-0105",
+      "email": "denise@example.com"
       "conversionBucket": "Referral lead with appointment already set"
     }
   ],
@@ -173,6 +193,38 @@
       "bookingRate": 0.36,
       "projectedPremium": 99000,
       "complianceStatus": "Approved templates only"
+    }
+  ],
+  "leadSources": [
+    {
+      "name": "Mortgage protection landing page",
+      "spend": 2400,
+      "monthlyLeadTarget": 300,
+      "owner": "Growth team"
+    },
+    {
+      "name": "Final expense lead vendor",
+      "spend": 5200,
+      "monthlyLeadTarget": 700,
+      "owner": "Vendor desk"
+    },
+    {
+      "name": "Facebook lead form",
+      "spend": 1800,
+      "monthlyLeadTarget": 250,
+      "owner": "Paid social"
+    },
+    {
+      "name": "Old CRM import",
+      "spend": 0,
+      "monthlyLeadTarget": 2000,
+      "owner": "Revival sprint"
+    },
+    {
+      "name": "Referral",
+      "spend": 300,
+      "monthlyLeadTarget": 100,
+      "owner": "Agent referrals"
     }
   ]
 }

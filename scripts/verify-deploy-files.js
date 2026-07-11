@@ -7,6 +7,11 @@ const required = [
   "server/index.js",
   "render.yaml",
   "data/seed.json",
+  "data/life-insurance-resources.json",
+  "scripts/postgres-smoke-test.js",
+  "scripts/migrate-postgres.js",
+  "db/schema.sql",
+  "server/storage.js"
   "data/life-insurance-resources.json"
 ];
 
