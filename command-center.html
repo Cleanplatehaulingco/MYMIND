@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Revenue Atlas AI | Personal Command Center</title>
+    <meta name="description" content="Daily execution dashboard for my life insurance pipeline and book of business." />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07111f;
+        --panel: rgba(255,255,255,0.055);
+        --panel-2: rgba(255,255,255,0.085);
+        --text: #eef6ff;
+        --muted: #9fb2cc;
+        --line: rgba(255,255,255,0.13);
+        --accent: #5eead4;
+        --accent-2: #60a5fa;
+        --warn: #fbbf24;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at top left, rgba(96, 165, 250, 0.18), transparent 34rem),
+          radial-gradient(circle at top right, rgba(94, 234, 212, 0.14), transparent 30rem),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      a { color: inherit; }
+      .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+      header { padding: 28px 0 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+      .brand { font-weight: 850; letter-spacing: -0.02em; }
+      .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+      .pill, .button {
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,0.045);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      .button { color: var(--text); font-weight: 700; }
+      .primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04111f; border: 0; }
+      .hero { padding: 42px 0 28px; }
+      h1 { font-size: clamp(40px, 6vw, 72px); line-height: 0.96; letter-spacing: -0.06em; margin: 14px 0 18px; max-width: 980px; }
+      h2 { font-size: clamp(24px, 3vw, 36px); line-height: 1.08; letter-spacing: -0.04em; margin: 0 0 14px; }
+      h3 { margin: 0 0 8px; }
+      p { color: var(--muted); margin: 0 0 16px; }
+      .grid { display: grid; gap: 16px; }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .card {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: 0 20px 70px rgba(0,0,0,0.22);
+      }
+      .metric strong { display: block; color: var(--accent); font-size: 34px; line-height: 1; letter-spacing: -0.05em; }
+      .metric span, li, td, th { color: var(--muted); }
+      .section { padding: 34px 0; }
+      ul, ol { margin: 10px 0 0; padding-left: 20px; }
+      li { margin: 8px 0; }
+      table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 16px; }
+      th, td { border-bottom: 1px solid var(--line); padding: 12px; text-align: left; vertical-align: top; }
+      th { color: var(--text); background: var(--panel-2); }
+      tr:last-child td { border-bottom: 0; }
+      .status { color: #05111f; background: var(--accent); border-radius: 999px; padding: 4px 9px; font-size: 12px; font-weight: 850; display: inline-block; }
+      .warn { color: #111827; background: var(--warn); }
+      .script-box { border: 1px solid rgba(94,234,212,.28); background: linear-gradient(135deg, rgba(94,234,212,.10), rgba(96,165,250,.08)); border-radius: 20px; padding: 18px; }
+      .script-box strong { color: var(--accent); }
+      .copy-block { color: var(--muted); background: rgba(7,17,31,.58); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 10px; }
+      .footer { border-top: 1px solid var(--line); color: var(--muted); padding: 28px 0 42px; margin-top: 28px; }
+      @media (max-width: 900px) {
+        header { align-items: flex-start; flex-direction: column; }
+        .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <div class="brand">Revenue Atlas AI · Personal Command Center</div>
+      <nav class="nav">
+        <a class="button primary" href="app.html">Open CRM</a>
+        <a class="button" href="app.html#pipeline-tracker">Pipeline</a>
+        <a class="button" href="app.html#schedule-board">Schedule</a>
+        <a class="button" href="app.html#lead-pipeline">Leads</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <span class="pill">Current focus: protect my pipeline and book appointments daily</span>
+        <h1>Do not add distractions until today’s pipeline is worked.</h1>
+        <p>Use this page every morning to decide what matters today: call hot leads, recover no-shows, confirm appointments, track policy follow-ups, and protect my book of business.</p>
+      </section>
+
+      <section class="wrap section grid grid-4" aria-label="Sprint scoreboard">
+        <div class="card metric"><strong>200</strong><span>Prospects to contact</span></div>
+        <div class="card metric"><strong>20</strong><span>Replies needed</span></div>
+        <div class="card metric"><strong>10</strong><span>Calls to book</span></div>
+        <div class="card metric"><strong>3</strong><span>Paying clients target</span></div>
+      </section>
+
+      <section class="wrap section grid grid-2">
+        <article class="card">
+          <h2>Today’s operating loop</h2>
+          <ol>
+            <li>Review the scoreboard and pick one constraint: leads, replies, calls, or closes.</li>
+            <li>Send 25 targeted messages to agents/agencies.</li>
+            <li>Follow up with every open conversation from yesterday.</li>
+            <li>Book calls using the 15-minute fit call script.</li>
+            <li>Update `docs/scoreboard.csv` before ending the day.</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h2>Decision filter</h2>
+          <p>Before doing any work, ask:</p>
+          <ul>
+            <li>Does this move my pipeline forward today?</li>
+            <li>Does this make fulfillment safer or faster?</li>
+            <li>Does this create clean notes and proof of activity?</li>
+          </ul>
+          <p>If the answer is no, park it.</p>
+        </article>
+      </section>
+
+
+      <section class="wrap section grid grid-3" aria-label="Conversion assets">
+        <article class="script-box">
+          <h3>Demo opener</h3>
+          <p class="copy-block">“Before I chase anything new, I need to see which old leads, no-shows, appointments, and policy follow-ups need action today.”</p>
+        </article>
+        <article class="script-box">
+          <h3>Money question</h3>
+          <p class="copy-block">“If we found 10 serious conversations from leads you already paid for, what would that be worth to your agency this month?”</p>
+        </article>
+        <article class="script-box">
+          <h3>Pilot close</h3>
+          <p class="copy-block">“Want us to import the first 250 leads, score them, draft approval-safe follow-up, and show you the weekly appointment report?”</p>
+        </article>
+      </section>
+
+      <section class="wrap section card">
+        <h2>Pipeline stages</h2>
+        <table>
+          <thead>
+            <tr><th>Stage</th><th>Definition</th><th>Next action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="status warn">Prospect</span></td><td>Lead matches my target profile but has not replied.</td><td>Send a short compliant follow-up and log the outcome.</td></tr>
+            <tr><td><span class="status warn">Interested</span></td><td>Replied, asked a question, or showed interest.</td><td>Book a short review call or schedule callback.</td></tr>
+            <tr><td><span class="status">Fit Call</span></td><td>Call is booked.</td><td>Diagnose stale leads, current follow-up, and value of extra appointments.</td></tr>
+            <tr><td><span class="status">Closed</span></td><td>Setup payment collected.</td><td>Send intake, collect lead file, define approval rules.</td></tr>
+            <tr><td><span class="status">Proof</span></td><td>Client is live and outcomes are being tracked.</td><td>Measure replies, booked appointments, no-shows recovered, and testimonial.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="wrap section grid grid-3">
+        <article class="card">
+          <h3>Primary workflow</h3>
+          <p><strong>Personal Lead Revival Workflow</strong></p>
+          <p>Daily call blocks, follow-up notes, appointment setting, policy delivery, and weekly review.</p>
+        </article>
+        <article class="card">
+          <h3>Primary user</h3>
+          <p>Life insurance, final expense, and mortgage protection agents with stale leads and inconsistent follow-up.</p>
+        </article>
+        <article class="card">
+          <h3>Core guardrail</h3>
+          <p>AI drafts. Licensed humans approve. The system logs.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      Keep it narrow until the scoreboard says scale.
+    </footer>
+  </body>
+</html>

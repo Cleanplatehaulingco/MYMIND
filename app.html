@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Revenue Atlas AI | Book of Business CRM</title>
+    <meta name="description" content="Personal life-insurance CRM for pipeline tracking, scheduling, follow-up, book-of-business notes, and compliance-aware activity logs." />
+    <link rel="stylesheet" href="assets/product.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">RA</div>
+          <div><strong>Revenue Atlas AI</strong><span>Book of Business CRM</span></div>
+        </div>
+        <nav class="nav" aria-label="CRM navigation">
+          <a class="active" href="app.html">My CRM Workspace</a>
+          <a href="#pipeline-tracker">Pipeline</a>
+          <a href="#schedule-board">Schedule</a>
+          <a href="#crm-entry">Add/Update</a>
+          <a href="#dialer-command">Dialer</a>
+          <a href="#lead-pipeline">Leads</a>
+          <a href="#book-analysis">Reports</a>
+          <a href="command-center.html">Daily Command Center</a>
+        </nav>
+        <div class="side-card">
+          <strong>Operating rule</strong>
+          <small>AI drafts. Licensed humans approve. The system logs.</small>
+        </div>
+        <div class="side-card">
+          <strong>Personal CRM</strong>
+          <small>Personal book-of-business mode · live outreach disabled until approved.</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">Personal CRM · book of business</div>
+            <h1>Run my life insurance pipeline, schedule, and book of business from one workspace.</h1>
+            <p>Track leads, policies, appointments, follow-ups, notes, compliance checks, and next actions for my own production.</p>
+          </div>
+          <div class="actions">
+            <button class="btn" id="resetDemo" type="button">Reset sample data</button>
+            <button class="btn primary" id="exportLog" type="button">Export audit log</button>
+          </div>
+        </header>
+
+        <section class="auth-panel" id="authPanel" aria-label="Authentication status">
+          <div><strong id="authStatus">Checking access...</strong><p>Set APP_LOGIN_PASSWORD on Render before sharing the app. Local dev stays unlocked.</p></div>
+          <div class="auth-actions">
+            <input id="loginPassword" type="password" placeholder="App password" aria-label="App password" />
+            <select id="loginRole" aria-label="Login role"><option value="owner">Owner</option><option value="agent">Agent</option><option value="compliance">Compliance</option><option value="manager">Manager</option></select>
+            <button class="btn primary" id="loginButton" type="button">Login</button>
+            <button class="btn" id="logoutButton" type="button">Logout</button>
+          </div>
+        </section>
+
+
+        <section class="daily-flow" id="daily-flow" aria-label="Daily CRM workflow">
+          <div class="flow-copy">
+            <div class="eyebrow">Start here every day</div>
+            <h2>Work the CRM in the right order.</h2>
+            <p>Add or clean up leads, call the next best person, log the outcome, then review schedule and reports.</p>
+          </div>
+          <div class="flow-steps">
+            <a href="#crm-entry"><strong>1</strong><span>Add / update lead</span><small>Enter client info, status, notes, and consent.</small></a>
+            <a href="#dialer-command"><strong>2</strong><span>Power dial next</span><small>Use the AI brief and objection buttons.</small></a>
+            <a href="#lead-pipeline"><strong>3</strong><span>Log outcome</span><small>Disposition creates the next task.</small></a>
+            <a href="#schedule-board"><strong>4</strong><span>Protect schedule</span><small>Confirm appointments and callbacks.</small></a>
+            <a href="#book-analysis"><strong>5</strong><span>Review book</span><small>Check sources, ROI, and compliance blockers.</small></a>
+          </div>
+        </section>
+
+        <section class="grid metrics" aria-label="Lead revival metrics">
+          <div class="metric"><span>Total leads</span><strong id="metricTotal">0</strong><em>Unified book of business</em></div>
+          <div class="metric"><span>Hot today</span><strong id="metricHot">0</strong><em>Work these before admin</em></div>
+          <div class="metric"><span>Appointments</span><strong id="metricAppointments">0</strong><em>Revenue conversations</em></div>
+          <div class="metric"><span>Needs approval</span><strong id="metricApproval">0</strong><em>Human review required</em></div>
+        </section>
+
+
+        <section class="crm-entry" id="crm-entry" aria-label="Add or update CRM lead">
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">Quick CRM Entry</div>
+              <h2>Add a lead, update a client, or clean up your book without leaving the dialer.</h2>
+              <p>Use this for your real life-insurance pipeline: old leads, policy reviews, callbacks, referrals, and existing clients.</p>
+            </div>
+            <span class="badge good" id="crmFormMode">New lead</span>
+          </div>
+          <form class="crm-form" id="crmLeadForm">
+            <input id="crmLeadId" type="hidden" />
+            <label>Name<input id="crmName" name="name" required placeholder="Client or prospect name" /></label>
+            <label>Phone<input id="crmPhone" name="phone" placeholder="Phone number" /></label>
+            <label>Email<input id="crmEmail" name="email" type="email" placeholder="Email address" /></label>
+            <label>State<input id="crmState" name="state" maxlength="2" placeholder="TX" /></label>
+            <label>Product<select id="crmProduct" name="product"><option>Mortgage protection</option><option>Final expense</option><option>Term life</option><option>Whole life</option><option>IUL review</option><option>Life insurance review</option><option>Policy service</option></select></label>
+            <label>Status<select id="crmStatus" name="status"><option>New</option><option>Hot</option><option>Warm</option><option>Callback set</option><option>No-show</option><option>Appointment set</option><option>Application submitted</option><option>Policy issued</option><option>Policy placed</option><option>Payment issue</option><option>Nurture</option><option>Not interested</option></select></label>
+            <label>Source<input id="crmSource" name="source" placeholder="Referral, old leads, FEX, mortgage, existing client" /></label>
+            <label>Next action<input id="crmNextAction" name="nextAction" placeholder="Call today, confirm appointment, policy delivery..." /></label>
+            <label class="wide">Notes<textarea id="crmNotes" name="notes" placeholder="Call notes, policy info, family/protection context, objections, appointment details"></textarea></label>
+            <label class="wide">Consent/source note<input id="crmConsent" name="consent" placeholder="Web opt-in, referral permission, existing client service, needs review" /></label>
+            <div class="crm-actions wide">
+              <button class="btn primary" id="addCrmLead" type="submit">Add to CRM</button>
+              <button class="btn" id="loadSelectedLead" type="button">Load selected</button>
+              <button class="btn" id="saveSelectedLead" type="button">Save selected</button>
+              <button class="btn" id="clearCrmForm" type="button">Clear form</button>
+              <span id="crmFormOutput">Ready to add or update your pipeline.</span>
+            </div>
+          </form>
+        </section>
+
+
+
+        <section class="pipeline-tracker" id="pipeline-tracker" aria-label="Personal pipeline tracker">
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">My Pipeline Tracker</div>
+              <h2>Track every lead from stale inquiry to booked appointment and placed policy.</h2>
+              <p>See where your money is sitting, what needs a call today, and which stage needs attention before adding more activity.</p>
+            </div>
+            <span class="badge good" id="pipelineMode">CRM pipeline</span>
+          </div>
+          <div class="pipeline-summary" id="pipelineSummary"></div>
+          <div class="pipeline-columns" id="pipelineColumns"></div>
+          <div class="pipeline-next">
+            <div><h3>Next follow-ups</h3><p>Work these before admin tasks.</p></div>
+            <div class="pipeline-followups" id="pipelineFollowups"></div>
+          </div>
+        </section>
+
+        <section class="schedule-board" id="schedule-board" aria-label="Personal schedule board">
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">My Schedule</div>
+              <h2>Appointments, callbacks, and policy follow-ups I need to protect.</h2>
+              <p>Keep the day organized around booked reviews, no-show recovery, callbacks, and policy delivery tasks.</p>
+            </div>
+            <span class="badge warm" id="scheduleMode">Today</span>
+          </div>
+          <div class="schedule-summary" id="scheduleSummary"></div>
+          <div class="schedule-list" id="scheduleList"></div>
+        </section>
+
+
+        <section class="enterprise-board" aria-label="Personal book dashboard">
+          <div class="enterprise-copy">
+            <div class="eyebrow">Book of Business Command</div>
+            <h2 id="agencyName">Personal production dashboard</h2>
+            <p>Built for my personal life-insurance pipeline: lead follow-up, appointment prep, placement tracking, compliance notes, and weekly production focus.</p>
+          </div>
+          <div class="enterprise-metrics">
+            <div><span>Projected weekly premium</span><strong id="agencyPremium">$0</strong><em id="premiumProgress">0% of target</em></div>
+            <div><span>Appointments</span><strong id="agencyAppointments">0</strong><em id="appointmentProgress">0% of target</em></div>
+            <div><span>Active focus</span><strong id="activeAgents">0</strong><em>My current work blocks</em></div>
+            <div><span>Campaigns</span><strong id="activeCampaigns">0</strong><em>Revenue plays live</em></div>
+          </div>
+        </section>
+
+
+        <section class="owner-control" aria-label="Personal control tower">
+          <div class="owner-hero">
+            <div>
+              <div class="eyebrow">Personal Control Tower</div>
+              <h2>Show me where money is sitting — and what to do next to move leads forward.</h2>
+              <p>Lead rescue, source ROI, untouched hot-lead alerts, daily follow-up priorities, and weekly production reporting in one personal CRM view.</p>
+            </div>
+            <div class="owner-actions">
+              <button class="btn primary" id="loadOwnerTower" type="button">Refresh control tower</button>
+              <button class="btn" id="ownerDailyReport" type="button">Daily production report</button>
+              <button class="btn" id="ownerWeeklyReport" type="button">Weekly production report</button>
+            </div>
+          </div>
+          <div class="owner-summary" id="ownerSummary">
+            <div><span>Rescue premium at risk</span><strong>$0</strong><em>Untouched high-intent leads</em></div>
+            <div><span>Rescue leads</span><strong>0</strong><em>Call, text draft, or schedule follow-up</em></div>
+            <div><span>Sources under review</span><strong>0</strong><em>ROI or consent risk</em></div>
+            <div><span>Active focus</span><strong>0</strong><em>My current production priorities</em></div>
+          </div>
+          <div class="grid owner-grid">
+            <article class="panel">
+              <div class="panel-header"><div><h2>Lead Source ROI Truth Table</h2><p>Decide what to scale, pause, or coach based on projected placed premium.</p></div></div>
+              <div style="overflow:auto">
+                <table aria-label="Lead source ROI table">
+                  <thead><tr><th>Source</th><th>Spend</th><th>Leads</th><th>Appointments</th><th>Projected placed</th><th>ROI</th><th>Recommendation</th></tr></thead>
+                  <tbody id="sourceRoiRows"><tr><td colspan="7">Load owner control tower.</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><div><h2>Agent Rescue Queue</h2><p>High-intent leads that should be touched today or reassigned by a manager.</p></div><span class="badge bad">Money leak</span></div>
+              <div class="rescue-list" id="rescueQueue">Load owner control tower.</div>
+            </article>
+          </div>
+          <div class="owner-report" id="ownerReportOutput">Personal production report will appear here.</div>
+        </section>
+
+        <section class="grid enterprise-workspace" aria-label="Personal production workspace">
+          <article class="panel">
+            <div class="panel-header"><div><h2>Agent Production Leaderboard</h2><p>See who is producing, who needs coaching, and where recovered leads can create premium this week.</p></div><span class="badge good">Executive view</span></div>
+            <div style="overflow:auto">
+              <table aria-label="Agent leaderboard">
+                <thead><tr><th>Agent</th><th>Hot leads</th><th>Appointments</th><th>Recovered</th><th>Projected premium</th><th>Status</th></tr></thead>
+                <tbody id="agentRows"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-header"><div><h2>Campaign Revenue Plays</h2><p>High-volume teams need repeatable plays, consent controls, and premium forecasts by segment.</p></div></div>
+            <div class="campaign-list" id="campaignList"></div>
+          </article>
+        </section>
+
+
+        <section class="production-os" aria-label="Life insurance daily production OS">
+          <div class="production-hero">
+            <div>
+              <div class="eyebrow">Daily Production OS</div>
+              <h2>The five tools that make this a daily life-insurance command center.</h2>
+              <p>Give agents a morning money map, underwriting prep, client protection blueprint, placement/persistency tracker, and live sales-call coaching from the same selected lead.</p>
+            </div>
+            <div class="actions"><button class="btn primary" id="loadMoneyMap" type="button">Build today’s money map</button><button class="btn" id="successLock" type="button">New agent success lock</button></div>
+          </div>
+          <div class="production-grid">
+            <article class="production-card">
+              <span>01 · Daily Agent Money Map</span>
+              <strong>Who do I call first today?</strong>
+              <p>Prioritizes hot leads, no-shows, consent cleanup, call blocks, target appointments, and manager coaching.</p>
+              <button class="btn" id="refreshMoneyMap" type="button">Generate money map</button>
+            </article>
+            <article class="production-card">
+              <span>02 · Field Underwriting Navigator</span>
+              <strong>What could block this case?</strong>
+              <p>Collects health, tobacco, driving, prior-decline, and budget context before the wrong application is written.</p>
+              <textarea id="underwritingNotes" class="mini-textarea compact-note" aria-label="Underwriting notes">Client has diabetes, takes medication, used tobacco two years ago, and wants mortgage protection.</textarea>
+              <button class="btn" id="runUnderwriting" type="button">Run navigator</button>
+            </article>
+            <article class="production-card">
+              <span>03 · Client Protection Blueprint</span>
+              <strong>What protection gap should we explain?</strong>
+              <p>Turns mortgage, income, final expense, debt, and existing coverage assumptions into a client-friendly planning blueprint.</p>
+              <button class="btn" id="buildBlueprint" type="button">Build blueprint</button>
+            </article>
+            <article class="production-card">
+              <span>04 · Placement & Persistency Command</span>
+              <strong>How do I make sure I get paid?</strong>
+              <p>Tracks pending requirements, delivery, payment, placed premium, commission at risk, and chargeback prevention plays.</p>
+              <button class="btn" id="loadPlacement" type="button">Open placement command</button>
+            </article>
+            <article class="production-card">
+              <span>05 · Live Sales Call Coach</span>
+              <strong>What do I say next?</strong>
+              <p>Preps the call, detects likely objections, gives safe response ideas, and creates after-call actions.</p>
+              <textarea id="salesCoachNotes" class="mini-textarea compact-note" aria-label="Sales coach notes">Client says it may be too expensive and wants to talk with spouse.</textarea>
+              <button class="btn" id="runSalesCoach" type="button">Coach this call</button>
+            </article>
+          </div>
+          <div class="production-output" id="productionOutput">Run one of the five daily production tools to see agent-ready guidance here.</div>
+        </section>
+
+
+        <section class="grid operating-workspace" aria-label="Personal operating tools">
+          <article class="panel">
+            <div class="panel-header"><div><h2>CSV Import + Lead Scoring</h2><p>Paste an old lead export, preview blocked leads, commit clean records, then rescore the book.</p></div><span class="badge warm">Personal import</span></div>
+            <textarea id="csvImportText" class="mini-textarea" aria-label="CSV import text">name,phone,email,state,product,source,lastTouch,notes,consent
+Maria Lopez,555-0102,maria@example.com,TX,Mortgage protection,Old CRM import,2026-05-21,Homeowner opened email and missed appointment,Web form opt-in recorded
+Paul Davis,,paul@example.com,FL,Final expense,Lead vendor,2026-04-12,Asked about burial cost for spouse,Vendor consent documentation pending review</textarea>
+            <div class="actions"><button class="btn" id="previewImport" type="button">Preview import</button><button class="btn primary" id="commitImport" type="button">Commit import</button><button class="btn" id="rescoreLeads" type="button">Rescore all leads</button></div>
+            <div class="import-summary" id="importSummary">Paste CSV data and preview import quality.</div>
+          </article>
+          <article class="panel">
+            <div class="panel-header"><div><h2>Follow-up + Activity Report</h2><p>Create a follow-up play, review approval queues, and export proof of your own pipeline activity.</p></div></div>
+            <div class="calc-grid compact">
+              <label>Campaign name <input id="campaignName" type="text" value="No-Show Recovery Blitz" /></label>
+              <label>Segment <input id="campaignSegment" type="text" value="Missed appointments last 30 days" /></label>
+              <label>Projected premium <input id="campaignPremium" type="number" value="86000" min="0" /></label>
+            </div>
+            <div class="actions"><button class="btn primary" id="createCampaign" type="button">Create follow-up campaign</button><button class="btn" id="loadApprovals" type="button">Load approvals</button><button class="btn" id="pilotReport" type="button">Generate activity report</button></div>
+            <div class="pilot-output" id="pilotOutput">Activity report and approvals will appear here.</div>
+          </article>
+        </section>
+        <section class="toolbelt" aria-label="Life insurance revenue tools">
+          <div class="toolbelt-copy">
+            <div class="eyebrow">Life Insurance Revenue Tools</div>
+            <h2>Useful tools I can use immediately to turn old leads into booked conversations.</h2>
+            <p>Playbooks, objection handlers, daily money tasks, and calculators designed specifically for life insurance, final expense, and mortgage protection teams.</p>
+          </div>
+          <div class="toolbelt-grid">
+            <article class="tool-card accent-one">
+              <span>Coverage Gap</span>
+              <strong id="coverageGapValue">$0</strong>
+              <small>Mortgage + income + final expense - existing coverage</small>
+            </article>
+            <article class="tool-card accent-two">
+              <span>Revival ROI</span>
+              <strong id="revivalRoiValue">$0</strong>
+              <small>Potential commission from revived old leads</small>
+            </article>
+            <article class="tool-card accent-three">
+              <span>Recommended Tool</span>
+              <strong id="recommendedTool">Select a lead</strong>
+              <small id="recommendedToolWhy">The system will recommend the best playbook.</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="grid workspace">
+          <article class="panel">
+            <div class="panel-header">
+              <div><h2>Lead pipeline</h2><p>Click a lead to generate a recommended next action and review the approval workflow.</p></div>
+              <span class="badge" id="activeFilterLabel">All leads</span>
+            </div>
+            <div class="filters">
+              <input id="searchLeads" type="search" placeholder="Search by name, state, source, or product" />
+              <select id="statusFilter" aria-label="Filter by status">
+                <option value="all">All statuses</option>
+                <option value="Hot">Hot</option>
+                <option value="Warm">Warm</option>
+                <option value="No-show">No-show</option>
+                <option value="Needs approval">Needs approval</option>
+                <option value="Appointment set">Appointment set</option>
+                <option value="Approved">Approved</option>
+              </select>
+            </div>
+            <div style="overflow:auto">
+              <table aria-label="Lead table">
+                <thead>
+                  <tr><th>Lead</th><th>Need</th><th>Status</th><th>Score</th><th>Next action</th></tr>
+                </thead>
+                <tbody id="leadRows"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <aside class="panel" aria-label="Lead detail and approval panel">
+            <div class="panel-header">
+              <div><h2 id="leadName">Select a lead</h2><p id="leadSubtitle">Lead details, draft messaging, and approval controls appear here.</p></div>
+              <span class="badge" id="leadStatus">Ready</span>
+            </div>
+            <div class="detail-list" id="leadDetails"></div>
+            <h3>AI suggested follow-up</h3>
+            <textarea id="draftMessage" aria-label="AI drafted message"></textarea>
+            <div class="checks">
+              <label class="check"><input id="checkConsent" type="checkbox" /> Consent/source verified</label>
+              <label class="check"><input id="checkHuman" type="checkbox" /> Licensed human reviewed and approved</label>
+              <label class="check"><input id="checkClaims" type="checkbox" /> No guarantees, advice, or misleading urgency</label>
+            </div>
+
+            <div class="autopilot-box" aria-label="Campaign autopilot and disposition engine">
+              <div>
+                <strong>Follow-up Autopilot</strong>
+                <p>Log the call outcome, trigger the right approved sequence, and keep your personal task queue updated.</p>
+              </div>
+              <label class="autopilot-label">Recommended playbook
+                <select id="campaignPlaybook" aria-label="Campaign playbook"></select>
+              </label>
+              <div class="disposition-grid" id="dispositionButtons" aria-label="Disposition buttons"></div>
+              <div class="actions">
+                <button class="btn" id="previewCampaign" type="button">Preview sequence</button>
+                <button class="btn" id="loadWorkflowQueue" type="button">Load task queue</button>
+                <button class="btn" id="loadDialerQueue" type="button">AI dialer queue</button>
+                <button class="btn" id="callBrief" type="button">Build call brief</button>
+                <button class="btn" id="dialLiveTwilio" type="button">Dial with Twilio gate</button>
+                <button class="btn" id="approveActiveSequence" type="button">Approve sequence</button>
+                <button class="btn" id="exportIntegrationJob" type="button">Export to Sheets/GHL</button>
+                <button class="btn primary" id="draftClientText" type="button">Draft client text</button>
+                <button class="btn" id="sendInternalText" type="button">Approve/send internal</button>
+                <button class="btn" id="sendLiveTwilio" type="button">Send with Twilio gate</button>
+                <button class="btn" id="simulateClientReply" type="button">Simulate reply + book</button>
+              </div>
+              <div class="autopilot-output" id="autopilotOutput">Select a disposition to see the next automated workflow.</div>
+            </div>
+            <div class="compliance-review-box" aria-label="Compliance intelligence">
+              <div>
+                <strong>Compliance Intelligence</strong>
+                <p>Scan the draft for risky claims before approval. This is a guardrail, not legal advice.</p>
+              </div>
+              <button class="btn" id="reviewDraftCompliance" type="button">Review draft</button>
+              <div class="compliance-output" id="complianceReview">Draft review will appear here.</div>
+            </div>
+            <div class="actions">
+              <button class="btn primary" id="approveDraft" type="button" disabled>Approve and log</button>
+              <button class="btn" id="markAppointment" type="button" disabled>Mark appointment set</button>
+            </div>
+            <p class="footer-note">Live outreach safety: calls and texts stay gated until consent, opt-out, quiet-hours, DNC, Twilio, and compliance settings are configured.</p>
+          </aside>
+        </section>
+
+
+
+
+        <section class="dialer-command" id="dialer-command" aria-label="AI dialer command center">
+          <div class="dialer-hero">
+            <div>
+              <span class="eyebrow">AI Dialer Command Center</span>
+              <h2>Power through the highest-value calls with a live call brief, outcome buttons, and proof of your activity.</h2>
+              <p>Revenue Atlas ranks who to call, helps you know what to say, gates Twilio Voice, and logs what happened so your pipeline stays organized.</p>
+            </div>
+            <div class="dialer-actions">
+              <select id="productScriptSelect" class="script-select" aria-label="Product script"></select>
+              <button class="btn primary" id="powerDialNext" type="button">Power dial next best</button>
+              <button class="btn" id="oldLeadSprint" type="button">Build $600 old-lead sprint</button>
+              <button class="btn" id="showObjections" type="button">○ Objections</button>
+              <button class="btn" id="dialerRefresh" type="button">Refresh dialer queue</button>
+            </div>
+          </div>
+          <div class="dialer-grid">
+            <div class="dialer-screen" id="dialerPanelOutput">Open the power dialer to see the next best lead, call opener, discovery prompts, product explanation, and compliance reminder.</div>
+            <div class="dialer-outcomes">
+              <strong>Fast outcome buttons</strong>
+              <p>Log the result immediately after the call so the system creates the next task.</p>
+              <button class="outcome-btn" data-call-outcome="No answer" type="button">No answer</button>
+              <button class="outcome-btn" data-call-outcome="Booked appointment" type="button">Booked appointment</button>
+              <button class="outcome-btn" data-call-outcome="Callback requested" type="button">Callback requested</button>
+              <button class="outcome-btn" data-call-outcome="Not interested" type="button">Not interested</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="analysis-center" id="book-analysis" aria-label="Book analysis center">
+          <div class="analysis-copy">
+            <div class="eyebrow">My Book Analysis</div>
+            <h2>Everything I need to know to produce today.</h2>
+            <p>Generate a full book-of-business report, diagnose lead sources, and create a daily success plan that turns old leads into appointments, applications, and placed premium.</p>
+          </div>
+          <div class="analysis-actions">
+            <button class="btn primary" id="fullReport" type="button">Full book report</button>
+            <button class="btn" id="sourceAnalysis" type="button">Analyze sources</button>
+            <button class="btn" id="agentSuccessPlan" type="button">My success plan</button>
+            <button class="btn" id="complianceCommand" type="button">Compliance command</button>
+            <button class="btn" id="roiActionPlan" type="button">ROI action plan</button>
+          </div>
+          <div class="analysis-output" id="analysisOutput">Run a full report to see pipeline summary, funnel, sources, campaigns, call coaching, compliance blockers, and today's action plan.</div>
+        </section>
+        <section class="grid resource-workspace" aria-label="Life insurance resource workspace">
+          <article class="panel resource-panel">
+            <div class="panel-header">
+              <div><h2>Life Insurance Resource Vault</h2><p>Industry-specific tools to help me revive leads, handle objections, and create more appointment opportunities.</p></div>
+              <span class="badge good">Money tools</span>
+            </div>
+            <div class="resource-tabs" aria-label="Resource categories">
+              <button class="active" type="button" data-resource-tab="playbooks">Playbooks</button>
+              <button type="button" data-resource-tab="objections">Objections</button>
+              <button type="button" data-resource-tab="dailyTools">Daily Tools</button>
+            </div>
+            <div class="resource-list" id="resourceList"></div>
+          </article>
+
+          <article class="panel calculator-panel">
+            <div class="panel-header"><div><h2>Revenue Calculators</h2><p>Fast estimates for call prep and sprint ROI. Not advice or quotes.</p></div></div>
+            <div class="calc-grid">
+              <label>Mortgage balance <input id="mortgageBalance" type="number" value="250000" min="0" /></label>
+              <label>Income replacement <input id="incomeReplacement" type="number" value="150000" min="0" /></label>
+              <label>Final expense <input id="finalExpense" type="number" value="20000" min="0" /></label>
+              <label>Existing coverage <input id="existingCoverage" type="number" value="100000" min="0" /></label>
+            </div>
+            <div class="calc-result"><span>Estimated coverage gap</span><strong id="coverageGapDetail">$0</strong></div>
+            <div class="calc-grid compact">
+              <label>Old leads <input id="oldLeads" type="number" value="500" min="0" /></label>
+              <label>Reply % <input id="replyRate" type="number" value="8" min="0" max="100" /></label>
+              <label>Booking % <input id="bookingRate" type="number" value="35" min="0" max="100" /></label>
+              <label>Close % <input id="closeRate" type="number" value="20" min="0" max="100" /></label>
+              <label>Avg commission <input id="averageCommission" type="number" value="900" min="0" /></label>
+            </div>
+            <div class="calc-result"><span>Estimated revived-lead commission</span><strong id="revivalRoiDetail">$0</strong></div>
+            <div class="ai-calculator" aria-label="AI calculator coach">
+              <div>
+                <span class="eyebrow">AI Calculator Coach</span>
+                <h3>Text the calculator like you would text an analyst.</h3>
+                <p>Ask coverage-gap, old-lead ROI, activity target, premium, or commission questions. Voice dictation works from the device keyboard/microphone when the browser supports it.</p>
+              </div>
+              <textarea id="calculatorQuestion" class="mini-textarea" aria-label="Ask the AI calculator">If I have 1,000 old leads, 8% reply, 35% book, 20% close, and $900 average commission, what can this be worth?</textarea>
+              <div class="actions"><button class="btn primary" id="askCalculator" type="button">Ask AI calculator</button><button class="btn" id="startCalculatorVoice" type="button">Talk to calculator</button></div>
+              <div class="calculator-output" id="calculatorOutput">Calculator guidance will appear here with assumptions, math, next actions, and compliance notes.</div>
+            </div>
+          </article>
+        </section>
+
+        <section class="grid sequence" aria-label="System modules">
+          <article class="panel">
+            <h3>1. Lead intelligence</h3>
+            <p>Scores stale leads using recency, product intent, engagement signals, source quality, and no-show history.</p>
+          </article>
+          <article class="panel">
+            <h3>2. Data sources</h3>
+            <p>Starts with CSV, CRM exports, Google Sheets, Meta lead forms, referrals, calendars, and no-show lists before deeper integrations.</p>
+          </article>
+          <article class="panel">
+            <h3>3. Human approval</h3>
+            <p>Generates drafts and blocks approval until consent, licensed review, and risky-claim checks are completed.</p>
+          </article>
+          <article class="panel">
+            <h3>4. Old-lead maximization</h3>
+            <p>Prioritizes no-shows, recent inquiries, engaged non-bookers, referral leads, and records with detailed protection context.</p>
+          </article>
+          <article class="panel">
+            <h3>5. Audit trail</h3>
+            <p>Stores who approved what, when it was approved, what changed, and which compliance checks were satisfied.</p>
+          </article>
+          <article class="panel">
+            <h3>6. Copilot</h3>
+            <p>Reads the active lead, draft, checks, and page state to coach the agent through the next best action.</p>
+          </article>
+        </section>
+
+        <section class="panel" style="margin-top:16px">
+          <div class="panel-header"><h2>Audit log</h2><button class="btn" id="clearLog" type="button">Clear local log</button></div>
+          <div class="log" id="auditLog"></div>
+        </section>
+
+        <section class="copilot" aria-label="Pipeline Copilot">
+          <div class="copilot-header">
+            <div>
+              <strong>Pipeline Copilot</strong>
+              <span>Page-aware assistant · reads selected lead, draft, checks, and audit log</span>
+            </div>
+            <button class="btn" id="toggleCopilot" type="button" aria-expanded="true">Hide</button>
+          </div>
+          <div class="copilot-body" id="copilotBody">
+            <div class="copilot-messages" id="copilotMessages"></div>
+            <div class="copilot-prompts" aria-label="Quick copilot prompts">
+              <button type="button" data-prompt="explain">Explain this lead</button>
+              <button type="button" data-prompt="call">Prep me for the call</button>
+              <button type="button" data-prompt="draft">Improve this draft</button>
+              <button type="button" data-prompt="next">What should I do next?</button>
+            </div>
+            <form class="copilot-input" id="copilotForm">
+              <input id="copilotQuestion" type="text" placeholder="Ask about this lead, the draft, consent, or sales-call prep..." />
+              <button class="btn primary" type="submit">Ask</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>
