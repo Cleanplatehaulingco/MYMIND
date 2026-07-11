@@ -61,6 +61,9 @@ async function main() {
   if (!manual.lead?.id || manual.lead.name !== "Manual CRM Lead") throw new Error("Expected manual CRM lead creation");
   const updatedManual = await request(`/api/leads/${manual.lead.id}`, { method: "PATCH", body: { status: "Callback set", notes: "Updated from CRM form" } });
   if (updatedManual.lead.status !== "Callback set" || !updatedManual.lead.notes.includes("Updated")) throw new Error("Expected manual CRM lead update");
+  await request("/api/reset", { method: "POST" });
+  const initial = await request("/api/leads");
+  if (initial.leads.length < 5) throw new Error("Expected seeded leads");
   const resources = await request("/api/resources/life-insurance");
   if (!resources.playbooks?.length || !resources.objections?.length) throw new Error("Expected life insurance resources");
   const enterprise = await request("/api/enterprise/summary");

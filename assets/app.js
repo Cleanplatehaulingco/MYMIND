@@ -115,6 +115,7 @@ const state = {
   activeSequenceId: null,
   enterprise: null,
   owner: null,
+  enterprise: null,
   apiOnline: false
 };
 
@@ -203,6 +204,7 @@ const els = {
   runSalesCoach: document.getElementById("runSalesCoach"),
   salesCoachNotes: document.getElementById("salesCoachNotes"),
   productionOutput: document.getElementById("productionOutput"),
+  analysisOutput: document.getElementById("analysisOutput"),
   coverageGapValue: document.getElementById("coverageGapValue"),
   revivalRoiValue: document.getElementById("revivalRoiValue"),
   coverageGapDetail: document.getElementById("coverageGapDetail"),
@@ -278,6 +280,7 @@ function applyServerState(payload) {
     const exists = state.leads.some((lead) => lead.id === payload.lead.id);
     state.leads = exists ? state.leads.map((lead) => lead.id === payload.lead.id ? payload.lead : lead) : [payload.lead, ...state.leads];
     state.selectedId = payload.lead.id;
+    state.leads = state.leads.map((lead) => lead.id === payload.lead.id ? payload.lead : lead);
   }
   if (payload.agency) state.agency = payload.agency;
   if (payload.agents) state.agents = payload.agents;
@@ -301,6 +304,7 @@ async function apiRequest(path, options = {}) {
     if (response.status === 401 && els.authStatus) els.authStatus.textContent = "Login required before API access.";
     throw new Error(payload.error || "API request failed");
   }
+  if (!response.ok) throw new Error(payload.error || "API request failed");
   applyServerState(payload);
   return payload;
 }
@@ -1720,6 +1724,9 @@ els.crmLeadForm?.addEventListener("submit", addCrmLead);
 els.loadSelectedLead?.addEventListener("click", loadSelectedLeadIntoForm);
 els.saveSelectedLead?.addEventListener("click", saveSelectedCrmLead);
 els.clearCrmForm?.addEventListener("click", clearCrmLeadForm);
+  renderLog();
+}
+
 els.rows.addEventListener("click", (event) => {
   const row = event.target.closest("tr[data-id]");
   if (!row) return;

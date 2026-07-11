@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Revenue Atlas AI | Book of Business CRM</title>
     <meta name="description" content="Personal life-insurance CRM for pipeline tracking, scheduling, follow-up, book-of-business notes, and compliance-aware activity logs." />
+    <title>Revenue Atlas AI | Lead Revival Workbench</title>
+    <meta name="description" content="Demo workbench for AI-assisted lead revival, human-approved messaging, and compliance-aware appointment workflows." />
     <link rel="stylesheet" href="assets/product.css" />
   </head>
   <body>
@@ -23,6 +25,13 @@
           <a href="#lead-pipeline">Leads</a>
           <a href="#book-analysis">Reports</a>
           <a href="command-center.html">Daily Command Center</a>
+          <div><strong>Revenue Atlas AI</strong><span>Lead Revival Workbench</span></div>
+        </div>
+        <nav class="nav" aria-label="Product navigation">
+          <a class="active" href="app.html">Command Workbench</a>
+          <a href="index.html">Public Landing Page</a>
+          <a href="command-center.html">Founder Command Center</a>
+          <a href="docs/architecture/platform-blueprint.md">Platform Blueprint</a>
         </nav>
         <div class="side-card">
           <strong>Operating rule</strong>
@@ -31,6 +40,8 @@
         <div class="side-card">
           <strong>Personal CRM</strong>
           <small>Personal book-of-business mode · live outreach disabled until approved.</small>
+          <strong>Founding sprint</strong>
+          <small>3 paying founding clients before deeper automation.</small>
         </div>
       </aside>
 
@@ -43,6 +54,12 @@
           </div>
           <div class="actions">
             <button class="btn" id="resetDemo" type="button">Reset sample data</button>
+            <div class="eyebrow">Prototype · scalable product wedge</div>
+            <h1>Recover stale leads with a compliant daily action system.</h1>
+            <p>Import leads, prioritize the hottest conversations, draft follow-up, run checks, approve messages, and record every action.</p>
+          </div>
+          <div class="actions">
+            <button class="btn" id="resetDemo" type="button">Reset demo data</button>
             <button class="btn primary" id="exportLog" type="button">Export audit log</button>
           </div>
         </header>
@@ -155,6 +172,16 @@
             <div><span>Projected weekly premium</span><strong id="agencyPremium">$0</strong><em id="premiumProgress">0% of target</em></div>
             <div><span>Appointments</span><strong id="agencyAppointments">0</strong><em id="appointmentProgress">0% of target</em></div>
             <div><span>Active focus</span><strong id="activeAgents">0</strong><em>My current work blocks</em></div>
+        <section class="enterprise-board" aria-label="Enterprise agency dashboard">
+          <div class="enterprise-copy">
+            <div class="eyebrow">Enterprise Distribution Command</div>
+            <h2 id="agencyName">Agency rollout dashboard</h2>
+            <p>Built for high-volume life insurance teams that need production, recruiting, placement coaching, compliance control, and predictable weekly premium from old leads.</p>
+          </div>
+          <div class="enterprise-metrics">
+            <div><span>Projected weekly premium</span><strong id="agencyPremium">$0</strong><em id="premiumProgress">0% of target</em></div>
+            <div><span>Team appointments</span><strong id="agencyAppointments">0</strong><em id="appointmentProgress">0% of target</em></div>
+            <div><span>Active agents</span><strong id="activeAgents">0</strong><em>Producers in rollout</em></div>
             <div><span>Campaigns</span><strong id="activeCampaigns">0</strong><em>Revenue plays live</em></div>
           </div>
         </section>
@@ -198,6 +225,7 @@
         </section>
 
         <section class="grid enterprise-workspace" aria-label="Personal production workspace">
+        <section class="grid enterprise-workspace" aria-label="Agency production workspace">
           <article class="panel">
             <div class="panel-header"><div><h2>Agent Production Leaderboard</h2><p>See who is producing, who needs coaching, and where recovered leads can create premium this week.</p></div><span class="badge good">Executive view</span></div>
             <div style="overflow:auto">
@@ -264,6 +292,9 @@
         <section class="grid operating-workspace" aria-label="Personal operating tools">
           <article class="panel">
             <div class="panel-header"><div><h2>CSV Import + Lead Scoring</h2><p>Paste an old lead export, preview blocked leads, commit clean records, then rescore the book.</p></div><span class="badge warm">Personal import</span></div>
+        <section class="grid operating-workspace" aria-label="Pilot operating tools">
+          <article class="panel">
+            <div class="panel-header"><div><h2>CSV Import + Lead Scoring</h2><p>Paste an old lead export, preview blocked leads, commit clean records, then rescore the book.</p></div><span class="badge warm">Pilot ready</span></div>
             <textarea id="csvImportText" class="mini-textarea" aria-label="CSV import text">name,phone,email,state,product,source,lastTouch,notes,consent
 Maria Lopez,555-0102,maria@example.com,TX,Mortgage protection,Old CRM import,2026-05-21,Homeowner opened email and missed appointment,Web form opt-in recorded
 Paul Davis,,paul@example.com,FL,Final expense,Lead vendor,2026-04-12,Asked about burial cost for spouse,Vendor consent documentation pending review</textarea>
@@ -272,6 +303,7 @@ Paul Davis,,paul@example.com,FL,Final expense,Lead vendor,2026-04-12,Asked about
           </article>
           <article class="panel">
             <div class="panel-header"><div><h2>Follow-up + Activity Report</h2><p>Create a follow-up play, review approval queues, and export proof of your own pipeline activity.</p></div></div>
+            <div class="panel-header"><div><h2>Campaign + Pilot Report</h2><p>Create an approved revenue play, review approval queues, and export proof leadership can use.</p></div></div>
             <div class="calc-grid compact">
               <label>Campaign name <input id="campaignName" type="text" value="No-Show Recovery Blitz" /></label>
               <label>Segment <input id="campaignSegment" type="text" value="Missed appointments last 30 days" /></label>
@@ -279,12 +311,15 @@ Paul Davis,,paul@example.com,FL,Final expense,Lead vendor,2026-04-12,Asked about
             </div>
             <div class="actions"><button class="btn primary" id="createCampaign" type="button">Create follow-up campaign</button><button class="btn" id="loadApprovals" type="button">Load approvals</button><button class="btn" id="pilotReport" type="button">Generate activity report</button></div>
             <div class="pilot-output" id="pilotOutput">Activity report and approvals will appear here.</div>
+            <div class="actions"><button class="btn primary" id="createCampaign" type="button">Create campaign</button><button class="btn" id="loadApprovals" type="button">Load approvals</button><button class="btn" id="pilotReport" type="button">Generate pilot report</button></div>
+            <div class="pilot-output" id="pilotOutput">Pilot report and approvals will appear here.</div>
           </article>
         </section>
         <section class="toolbelt" aria-label="Life insurance revenue tools">
           <div class="toolbelt-copy">
             <div class="eyebrow">Life Insurance Revenue Tools</div>
             <h2>Useful tools I can use immediately to turn old leads into booked conversations.</h2>
+            <h2>Useful tools agents can use immediately to turn old leads into money conversations.</h2>
             <p>Playbooks, objection handlers, daily money tasks, and calculators designed specifically for life insurance, final expense, and mortgage protection teams.</p>
           </div>
           <div class="toolbelt-grid">
@@ -385,6 +420,7 @@ Paul Davis,,paul@example.com,FL,Final expense,Lead vendor,2026-04-12,Asked about
               <button class="btn" id="markAppointment" type="button" disabled>Mark appointment set</button>
             </div>
             <p class="footer-note">Live outreach safety: calls and texts stay gated until consent, opt-out, quiet-hours, DNC, Twilio, and compliance settings are configured.</p>
+            <p class="footer-note">Prototype only: outbound delivery integrations are intentionally omitted until approval, consent, and client compliance rules are configured.</p>
           </aside>
         </section>
 
@@ -433,11 +469,24 @@ Paul Davis,,paul@example.com,FL,Final expense,Lead vendor,2026-04-12,Asked about
             <button class="btn" id="roiActionPlan" type="button">ROI action plan</button>
           </div>
           <div class="analysis-output" id="analysisOutput">Run a full report to see pipeline summary, funnel, sources, campaigns, call coaching, compliance blockers, and today's action plan.</div>
+        <section class="analysis-center" aria-label="Enterprise analysis center">
+          <div class="analysis-copy">
+            <div class="eyebrow">Full Enterprise Analysis</div>
+            <h2>Everything an agent or leader needs to know to produce today.</h2>
+            <p>Generate a full production report, diagnose lead sources, and create an agent success plan that turns old leads into appointments, applications, and placed premium.</p>
+          </div>
+          <div class="analysis-actions">
+            <button class="btn primary" id="fullReport" type="button">Full enterprise report</button>
+            <button class="btn" id="sourceAnalysis" type="button">Analyze sources</button>
+            <button class="btn" id="agentSuccessPlan" type="button">Agent success plan</button>
+          </div>
+          <div class="analysis-output" id="analysisOutput">Run a full report to see executive summary, funnel, sources, campaigns, coaching, compliance blockers, and daily action plan.</div>
         </section>
         <section class="grid resource-workspace" aria-label="Life insurance resource workspace">
           <article class="panel resource-panel">
             <div class="panel-header">
               <div><h2>Life Insurance Resource Vault</h2><p>Industry-specific tools to help me revive leads, handle objections, and create more appointment opportunities.</p></div>
+              <div><h2>Life Insurance Resource Vault</h2><p>Industry-specific tools to help agents revive leads, handle objections, and create more appointment opportunities.</p></div>
               <span class="badge good">Money tools</span>
             </div>
             <div class="resource-tabs" aria-label="Resource categories">
@@ -514,6 +563,10 @@ Paul Davis,,paul@example.com,FL,Final expense,Lead vendor,2026-04-12,Asked about
           <div class="copilot-header">
             <div>
               <strong>Pipeline Copilot</strong>
+        <section class="copilot" aria-label="Revenue Atlas Copilot">
+          <div class="copilot-header">
+            <div>
+              <strong>Revenue Atlas Copilot</strong>
               <span>Page-aware assistant · reads selected lead, draft, checks, and audit log</span>
             </div>
             <button class="btn" id="toggleCopilot" type="button" aria-expanded="true">Hide</button>

@@ -18,6 +18,8 @@ services:
         value: /var/data/store.json
       - key: DB_PROVIDER
         value: json
+      - key: DATA_PATH
+        value: /var/data/store.json
     disk:
       name: revenue-atlas-data
       mountPath: /var/data

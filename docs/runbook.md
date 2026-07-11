@@ -5,6 +5,13 @@
 The project now has a runnable personal CRM and dialer workspace, not just static screens.
 
 - `server/index.js` serves the CRM workspace, command center, docs, and API.
+# Revenue Atlas AI MVP Runbook
+
+## What now works
+
+The project now has a runnable local MVP, not just static screens.
+
+- `server/index.js` serves the landing page, command center, workbench, docs, and API.
 - `data/seed.json` contains safe demo leads.
 - `data/store.json` is created at runtime and persists local lead/audit changes.
 - `assets/app.js` uses the API when available and falls back to local demo mode when opened as a static file.
@@ -20,6 +27,9 @@ Then open:
 - `http://127.0.0.1:5000/` — personal CRM workspace.
 - `http://127.0.0.1:5000/app.html` — personal CRM and dialer workspace.
 - `http://127.0.0.1:5000/command-center.html` — daily personal command center.
+- `http://127.0.0.1:5000/` — landing page.
+- `http://127.0.0.1:5000/app.html` — Lead Revival Workbench.
+- `http://127.0.0.1:5000/command-center.html` — Founder Command Center.
 
 ## API endpoints now available
 
@@ -58,6 +68,7 @@ The smoke test starts the API on a test port, resets seed data, reads leads, gen
 ## Next production step
 
 Use the JSON file store for personal testing, then switch to PostgreSQL before relying on it as the durable production database. The current API shape is intentionally close to the production API draft so this can be swapped without changing the product workflow.
+Replace the JSON file store with PostgreSQL once there are real founding users. The current API shape is intentionally close to the production API draft so this can be swapped without changing the product workflow.
 
 ## AI calculator and compliance checks
 
