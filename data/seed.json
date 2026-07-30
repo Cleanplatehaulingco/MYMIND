@@ -16,7 +16,6 @@
       "assignedAgent": "agent-001",
       "phone": "555-0101",
       "email": "sarah@example.com"
-      "conversionBucket": "Recent mortgage protection inquiry with email engagement"
     },
     {
       "id": "lead-002",
@@ -34,7 +33,6 @@
       "assignedAgent": "agent-002",
       "phone": "555-0102",
       "email": "james@example.com"
-      "conversionBucket": "Final expense inquiry with spouse context; blocked until source is reviewed"
     },
     {
       "id": "lead-003",
@@ -52,7 +50,6 @@
       "assignedAgent": "agent-003",
       "phone": "555-0103",
       "email": "angela@example.com"
-      "conversionBucket": "No-show recovery: already agreed to an appointment once"
     },
     {
       "id": "lead-004",
@@ -70,7 +67,6 @@
       "assignedAgent": "agent-004",
       "phone": "555-0104",
       "email": "robert@example.com"
-      "conversionBucket": "Old CRM lead with detailed notes; needs consent/source cleanup first"
     },
     {
       "id": "lead-005",
@@ -88,7 +84,6 @@
       "assignedAgent": "agent-001",
       "phone": "555-0105",
       "email": "denise@example.com"
-      "conversionBucket": "Referral lead with appointment already set"
     }
   ],
   "auditEvents": [],

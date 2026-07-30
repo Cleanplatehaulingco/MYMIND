@@ -12,7 +12,6 @@ const required = [
   "scripts/migrate-postgres.js",
   "db/schema.sql",
   "server/storage.js"
-  "data/life-insurance-resources.json"
 ];
 
 const missing = required.filter((file) => !fs.existsSync(path.join(root, file)));

@@ -125,28 +125,6 @@ function resetStore() {
 
 function storageStatus() {
   return { ...storage.status(), dbProvider: process.env.DB_PROVIDER || "json" };
-function readJSON(filePath) {
-  return JSON.parse(fs.readFileSync(filePath, "utf8"));
-}
-
-function writeJSON(filePath, value) {
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`);
-}
-
-function ensureStore() {
-  if (!fs.existsSync(storePath)) {
-    writeJSON(storePath, readJSON(seedPath));
-  }
-}
-
-function loadStore() {
-  ensureStore();
-  return readJSON(storePath);
-}
-
-function saveStore(store) {
-  writeJSON(storePath, store);
 }
 
 function sendJSON(res, status, payload) {
@@ -1782,40 +1760,6 @@ function salesCoach({ lead = null, notes = "" } = {}) {
     ],
     afterCallActions: ["Log disposition", "Schedule next appointment or close-out", "Send approved recap", "If positive, ask for referral after value is delivered"],
     complianceNotes: ["Do not promise approval, savings, or specific premiums.", "Use approved materials for product details.", "Licensed human remains responsible for recommendations and final communication."]
-      activeAgents: agents.length,
-      activeCampaigns: campaigns.length,
-      policiesPlaced: policyPlaced.length
-    },
-    conversionFunnel: {
-      totalLeads: leads.length,
-      hotLeads: hotLeads.length,
-      approvedDrafts: auditEvents.filter((event) => event.action === "Draft approved").length,
-      appointmentsSet: leads.filter((lead) => /Appointment set|Policy placed/i.test(lead.status || "")).length,
-      policiesPlaced: policyPlaced.length
-    },
-    sourceAnalysis: sources,
-    campaignAnalysis: campaigns.map((campaign) => ({
-      name: campaign.name,
-      segment: campaign.segment,
-      leads: campaign.leads,
-      projectedPremium: campaign.projectedPremium,
-      replyRate: campaign.replyRate,
-      bookingRate: campaign.bookingRate,
-      complianceStatus: campaign.complianceStatus,
-      recommendation: /review|Draft/i.test(`${campaign.complianceStatus} ${campaign.status}`) ? "Route through approval center before activation." : "Keep active and compare booked appointments by source."
-    })),
-    agentCoaching: agents.map((agent) => agentSuccessPlan(store, agent.id)),
-    leadershipActions: [
-      "Start each day with the hot-lead leaderboard and no-show recovery queue.",
-      "Require source/consent cleanup before any outbound activation.",
-      "Coach low-placement agents from the agent success plan instead of giving them more leads.",
-      "Use the pilot report weekly to show premium, appointments, approvals, and compliance blockers."
-    ],
-    complianceSummary: {
-      blockedLeads: blocked.length,
-      approvalEvents: auditEvents.filter((event) => /approved|approval/i.test(event.action)).length,
-      warning: "This report is operational analysis, not legal, financial, tax, mortgage, or insurance advice."
-    }
   };
 }
 
@@ -2057,13 +2001,6 @@ function routeAPI(req, res, url) {
   const store = loadStore();
   store.currentUser = user;
 
-  const store = loadStore();
-
-  if (req.method === "GET" && url.pathname === "/api/healthz") {
-    sendJSON(res, 200, { ok: true, time: now() });
-    return true;
-  }
-
   if (req.method === "GET" && url.pathname === "/api/leads") {
     sendJSON(res, 200, { leads: store.leads, auditEvents: store.auditEvents, metrics: metrics(store), agency: store.agency, agents: store.agents || [], campaigns: store.campaigns || [] });
     return true;
@@ -2147,9 +2084,6 @@ function routeAPI(req, res, url) {
   if (req.method === "POST" && url.pathname === "/api/reset") {
     const seed = resetStore();
     sendJSON(res, 200, { ok: true, ...seed, metrics: metrics(seed), storage: storageStatus() });
-    const seed = readJSON(seedPath);
-    saveStore(seed);
-    sendJSON(res, 200, { ok: true, ...seed, metrics: metrics(seed) });
     return true;
   }
 
@@ -2658,7 +2592,6 @@ function routeAPI(req, res, url) {
 
 function safeStaticPath(urlPath) {
   const requested = urlPath === "/" ? "/app.html" : decodeURIComponent(urlPath);
-  const requested = urlPath === "/" ? "/index.html" : decodeURIComponent(urlPath);
   const filePath = path.resolve(rootDir, `.${requested}`);
   if (!filePath.startsWith(rootDir)) return null;
   return filePath;
@@ -2686,15 +2619,6 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   const apiLikePath = url.pathname.startsWith("/api/") || url.pathname === "/storage/status";
   if (apiLikePath && routeAPI(req, res, url)) return;
-  res.writeHead(200, { "content-type": contentTypes[ext] || "application/octet-stream" });
-  fs.createReadStream(filePath).pipe(res);
-}
-
-ensureStore();
-
-const server = http.createServer((req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
-  if (url.pathname.startsWith("/api/") && routeAPI(req, res, url)) return;
   serveStatic(req, res, url);
 });
 

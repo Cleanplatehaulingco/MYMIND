@@ -24,8 +24,6 @@ Do **not** choose Static Site for the main app. The workbench is not only HTML/C
 7. After deploy, open:
    - `/api/healthz` to confirm the server is healthy.
    - `/` or `/app.html` to use the personal CRM and dialer workspace.
-   - `/app.html` to demo the workbench.
-   - `/` to view the public landing page.
 
 ## Blueprint path
 

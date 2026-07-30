@@ -56,7 +56,6 @@ After a successful deploy, open:
 - `/api/healthz` — should return `{ "ok": true, ... }`.
 - `/app.html` — should open the Lead Revival Workbench.
 - `/` — should open the personal CRM workspace.
-- `/` — should open the public landing page.
 
 ## Exact current failure
 
