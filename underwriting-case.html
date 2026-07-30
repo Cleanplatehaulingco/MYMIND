@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Case results | Carrier Navigator</title>
+    <meta name="description" content="Ranked likely carrier placement with explanations and follow-up questions." />
+    <link rel="stylesheet" href="/assets/product.css" />
+    <link rel="stylesheet" href="/assets/underwriting.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">RA</div>
+          <div><strong>Revenue Atlas AI</strong><span>Carrier Navigator</span></div>
+        </div>
+        <nav class="nav" aria-label="Carrier Navigator navigation">
+          <a href="/app.html">My CRM Workspace</a>
+          <a class="active" href="/underwriting">Carrier Navigator</a>
+          <a href="/underwriting/new">New underwriting case</a>
+          <a href="/admin/rules">Admin · Rules</a>
+        </nav>
+        <div class="side-card">
+          <strong>Ranking</strong>
+          <small>Level, Graded, Modified, Guaranteed Issue, Refer, Incomplete, Ineligible, then products with no verified rules. Compensation is never a ranking input.</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">Ranked placement</div>
+            <h1 id="clientHeading">Case results</h1>
+            <p id="clientSummary">Loading case…</p>
+          </div>
+          <div class="actions">
+            <a class="btn" id="editCase" href="/underwriting/new">Edit intake</a>
+            <button class="btn" id="recalculate" type="button">Recalculate with newest rules</button>
+            <button class="btn primary" id="saveToCrm" type="button">Save to CRM</button>
+          </div>
+        </header>
+
+        <div id="banners"></div>
+
+        <div class="cn-columns">
+          <div>
+            <section class="cn-card">
+              <div class="cn-result-head">
+                <h3 style="margin:0">Compact comparison</h3>
+                <span class="cn-sub" style="margin:0" id="calculatedAt"></span>
+              </div>
+              <div class="cn-table-wrap">
+                <table class="cn-compare">
+                  <thead>
+                    <tr>
+                      <th scope="col">Carrier</th>
+                      <th scope="col">Product</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Max face</th>
+                      <th scope="col">Tobacco class</th>
+                      <th scope="col">Open</th>
+                    </tr>
+                  </thead>
+                  <tbody id="comparisonBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <h3>Ranked products</h3>
+            <div id="results"></div>
+
+            <section class="cn-card">
+              <h3>Evaluation history</h3>
+              <p class="cn-sub">Every evaluation is stored with the exact rule versions it used, so an old result can be reproduced after guidelines change.</p>
+              <div id="history"></div>
+            </section>
+          </div>
+
+          <div>
+            <section class="cn-card cn-sticky">
+              <h3>Questions to ask next</h3>
+              <p class="cn-sub">Answer one and the rankings recalculate immediately.</p>
+              <div id="questions"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/assets/underwriting-case.js"></script>
+  </body>
+</html>

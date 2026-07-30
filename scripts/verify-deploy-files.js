@@ -11,7 +11,17 @@ const required = [
   "scripts/postgres-smoke-test.js",
   "scripts/migrate-postgres.js",
   "db/schema.sql",
-  "server/storage.js"
+  "db/migrations/002-carrier-navigator.sql",
+  "server/storage.js",
+  // Carrier Navigator module and pages.
+  "server/underwriting/engine.js",
+  "server/underwriting/routes.js",
+  "server/underwriting/seed.js",
+  "underwriting.html",
+  "underwriting-new.html",
+  "underwriting-case.html",
+  "assets/underwriting.css",
+  "assets/underwriting-common.js"
 ];
 
 const missing = required.filter((file) => !fs.existsSync(path.join(root, file)));

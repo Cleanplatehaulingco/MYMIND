@@ -6,3 +6,8 @@ node_modules/
 data/store.json
 data/test-store.json
 *.log
+
+# Carrier Navigator test artifacts
+data/e2e-store.json
+test-results/
+playwright-report/

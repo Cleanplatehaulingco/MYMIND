@@ -4,6 +4,7 @@ const path = require("node:path");
 const { URL } = require("node:url");
 const crypto = require("node:crypto");
 const { createStorage, readJSON } = require("./storage");
+const { routeUnderwriting } = require("./underwriting/routes");
 
 const rootDir = path.resolve(__dirname, "..");
 const dataDir = path.join(rootDir, "data");
@@ -2587,11 +2588,39 @@ function routeAPI(req, res, url) {
     return true;
   }
 
+  // Carrier Navigator underwriting module. Mounted after the shared auth gate
+  // so every handler receives an authenticated, organization-scoped user.
+  if (routeUnderwriting({ req, res, url, user, storeData: store, saveStore, sendJSON, sendText, parseBody })) {
+    return true;
+  }
+
   return false;
 }
 
+/**
+ * Clean URLs for the Carrier Navigator pages. Case identifiers appear in paths;
+ * medical information never does.
+ */
+const PAGE_ROUTES = new Map([
+  ["/underwriting", "/underwriting.html"],
+  ["/underwriting/new", "/underwriting-new.html"],
+  ["/admin/carriers", "/admin-carriers.html"],
+  ["/admin/products", "/admin-products.html"],
+  ["/admin/build-charts", "/admin-build-charts.html"],
+  ["/admin/rules", "/admin-rules.html"],
+  ["/admin/documents", "/admin-documents.html"]
+]);
+
+function resolvePageRoute(urlPath) {
+  const normalized = urlPath.length > 1 && urlPath.endsWith("/") ? urlPath.slice(0, -1) : urlPath;
+  if (PAGE_ROUTES.has(normalized)) return PAGE_ROUTES.get(normalized);
+  if (/^\/underwriting\/cases\/[^/]+$/.test(normalized)) return "/underwriting-case.html";
+  return null;
+}
+
 function safeStaticPath(urlPath) {
-  const requested = urlPath === "/" ? "/app.html" : decodeURIComponent(urlPath);
+  const page = resolvePageRoute(urlPath);
+  const requested = page || (urlPath === "/" ? "/app.html" : decodeURIComponent(urlPath));
   const filePath = path.resolve(rootDir, `.${requested}`);
   if (!filePath.startsWith(rootDir)) return null;
   return filePath;

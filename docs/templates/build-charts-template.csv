@@ -1,0 +1,3 @@
+carrier_abbreviation,product_name,chart_name,effective_date,expiration_date,height_inches,min_weight,max_weight,age_min,age_max,sex,tobacco_class,priority,source_page,amputation_notes
+EXAMPLE,Example Final Expense,2026 build chart,2026-01-01,,60,90,205,,,any,any,0,p.12,
+EXAMPLE,Example Final Expense,2026 build chart,2026-01-01,,61,92,212,,,any,any,0,p.12,

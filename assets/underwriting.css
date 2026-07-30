@@ -1,0 +1,181 @@
+/*
+ * Carrier Navigator — styles layered on top of assets/product.css.
+ *
+ * Designed for an agent who is on the phone: large hit targets, high contrast,
+ * and status that is never communicated by color alone (every chip carries a
+ * text label and an icon glyph, so it survives color-blindness and grayscale).
+ */
+
+.cn-banner {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--warn);
+  background: rgba(251, 191, 36, 0.1);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.cn-banner strong { display: block; }
+.cn-banner.demo { border-left-color: var(--accent); background: rgba(94, 234, 212, 0.09); }
+.cn-banner.legal { border-left-color: var(--accent-2); background: rgba(96, 165, 250, 0.09); }
+
+/* --- status chips ------------------------------------------------------- */
+.cn-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 2px solid transparent;
+  white-space: nowrap;
+}
+.cn-status::before { font-size: 12px; }
+.cn-status.green { background: rgba(134, 239, 172, 0.18); color: #bbf7d0; border-color: #86efac; }
+.cn-status.green::before { content: "\2713"; }
+.cn-status.yellow { background: rgba(251, 191, 36, 0.18); color: #fde68a; border-color: #fbbf24; }
+.cn-status.yellow::before { content: "\25B3"; }
+.cn-status.orange { background: rgba(251, 146, 60, 0.2); color: #fed7aa; border-color: #fb923c; }
+.cn-status.orange::before { content: "\21B1"; }
+.cn-status.red { background: rgba(253, 164, 175, 0.18); color: #fecdd3; border-color: #fda4af; }
+.cn-status.red::before { content: "\2715"; }
+.cn-status.gray { background: rgba(159, 178, 204, 0.16); color: #cbd5e1; border-color: #9fb2cc; }
+.cn-status.gray::before { content: "?"; }
+
+.cn-verified { font-size: 12px; font-weight: 800; color: var(--good); }
+.cn-unverified { font-size: 12px; font-weight: 800; color: var(--warn); }
+
+/* --- layout ------------------------------------------------------------- */
+.cn-columns { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+.cn-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.cn-card h3 { margin: 0 0 4px; font-size: 18px; }
+.cn-card .cn-sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+.cn-result-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.cn-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 13px; margin-top: 10px; }
+.cn-meta span strong { color: var(--text); }
+
+.cn-sticky { position: sticky; top: 16px; }
+
+/* --- forms -------------------------------------------------------------- */
+.cn-field { display: grid; gap: 6px; margin-bottom: 14px; }
+.cn-field > label { font-weight: 700; font-size: 14px; }
+.cn-field .cn-hint { color: var(--muted); font-size: 12px; }
+.cn-field input, .cn-field select, .cn-field textarea {
+  background: rgba(4, 12, 22, 0.65);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  padding: 12px 14px;
+  min-height: 46px;
+  width: 100%;
+}
+.cn-field input:focus-visible,
+.cn-field select:focus-visible,
+.cn-field textarea:focus-visible,
+.cn-check:focus-within,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.cn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 14px; }
+.cn-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.cn-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  min-height: 48px;
+}
+.cn-check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.cn-check.on { border-color: var(--accent); background: rgba(94, 234, 212, 0.08); }
+
+.cn-section { border: 1px solid var(--line); border-radius: 18px; margin-bottom: 14px; background: var(--panel); }
+.cn-section > summary {
+  cursor: pointer;
+  padding: 16px 18px;
+  font-weight: 800;
+  font-size: 16px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cn-section > summary::-webkit-details-marker { display: none; }
+.cn-section > summary::after { content: "\25BC"; color: var(--muted); font-size: 12px; }
+.cn-section[open] > summary::after { content: "\25B2"; }
+.cn-section > .cn-section-body { padding: 0 18px 18px; }
+
+/* --- questions panel ---------------------------------------------------- */
+.cn-question {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: rgba(4, 12, 22, 0.4);
+}
+.cn-question.blocking { border-left: 4px solid var(--warn); }
+.cn-question p { margin: 0 0 8px; font-weight: 650; }
+.cn-question small { color: var(--muted); display: block; margin-bottom: 8px; }
+.cn-question .cn-answer-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.cn-question .cn-answer-row input, .cn-question .cn-answer-row select { flex: 1 1 140px; min-width: 0; }
+
+/* --- explanations ------------------------------------------------------- */
+.cn-why { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.cn-why summary { cursor: pointer; font-weight: 750; }
+.cn-why ul { margin: 10px 0 0; padding-left: 18px; }
+.cn-why li { margin-bottom: 6px; font-size: 14px; }
+.cn-why li.knockout { color: #fecdd3; }
+.cn-why li.incomplete { color: #fde68a; }
+.cn-why li.no-rule { color: #cbd5e1; }
+
+/* --- comparison table --------------------------------------------------- */
+.cn-table-wrap { overflow-x: auto; }
+.cn-compare { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px; }
+.cn-compare th, .cn-compare td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.cn-compare th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* --- quick intake ------------------------------------------------------- */
+.cn-quick { max-width: 620px; margin: 0 auto; }
+.cn-quick .cn-step-count { color: var(--muted); font-size: 13px; }
+.cn-quick h2 { font-size: 26px; margin: 6px 0 16px; }
+.cn-progress { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.cn-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+.cn-autosave { color: var(--muted); font-size: 13px; }
+.cn-autosave.saving { color: var(--warn); }
+.cn-autosave.saved { color: var(--good); }
+
+.cn-empty { color: var(--muted); padding: 18px; text-align: center; border: 1px dashed var(--line); border-radius: 14px; }
+.cn-error { border: 1px solid var(--bad); background: rgba(253, 164, 175, 0.12); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+
+.cn-pill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.cn-pill { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+
+@media (max-width: 1024px) {
+  .cn-columns { grid-template-columns: minmax(0, 1fr); }
+  .cn-sticky { position: static; }
+}
+@media (max-width: 780px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; }
+}
+
+/* Count cards. product.css defines .grid but no column variants, so Carrier
+   Navigator brings its own responsive auto-fit grid. */
+.cn-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}

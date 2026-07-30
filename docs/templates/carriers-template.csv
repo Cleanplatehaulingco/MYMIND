@@ -1,0 +1,2 @@
+abbreviation,display_name,legal_name,agent_portal_url,e_application_url,contracting_notes,admin_notes,preferred_order,enabled
+EXAMPLE,Example Carrier,Leave blank if unconfirmed — the app will flag it for administrator confirmation,https://portal.example.com,https://eapp.example.com,Contracting contact and requirements,Internal notes,1,true

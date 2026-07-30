@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New underwriting case | Carrier Navigator</title>
+    <meta name="description" content="Guided field-underwriting interview for final expense placement." />
+    <link rel="stylesheet" href="/assets/product.css" />
+    <link rel="stylesheet" href="/assets/underwriting.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">RA</div>
+          <div><strong>Revenue Atlas AI</strong><span>Carrier Navigator</span></div>
+        </div>
+        <nav class="nav" aria-label="Carrier Navigator navigation">
+          <a href="/app.html">My CRM Workspace</a>
+          <a href="/underwriting">Carrier Navigator</a>
+          <a class="active" href="/underwriting/new">New underwriting case</a>
+          <a href="/admin/carriers">Admin · Carriers</a>
+          <a href="/admin/rules">Admin · Rules</a>
+        </nav>
+        <div class="side-card">
+          <strong>Autosave is on</strong>
+          <small>Answers save as you type. Nothing is lost if the call ends early.</small>
+        </div>
+        <div class="side-card">
+          <strong>Keyboard</strong>
+          <small>Tab moves between fields. Alt+E evaluates. Alt+Q toggles Quick Intake Mode.</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">Guided health interview</div>
+            <h1>New underwriting case</h1>
+            <p>Answer what the client tells you. Anything unanswered is reported as missing rather than guessed.</p>
+          </div>
+          <div class="actions">
+            <span id="autosaveStatus" class="cn-autosave">Not started</span>
+            <button class="btn" id="toggleQuick" type="button" aria-pressed="false">Quick Intake Mode</button>
+            <button class="btn primary" id="evaluateButton" type="button">Evaluate placement</button>
+          </div>
+        </header>
+
+        <div id="banners"></div>
+
+        <!-- Quick Intake Mode: one question at a time, for live calls. -->
+        <section id="quickPanel" class="cn-card cn-quick" hidden aria-live="polite">
+          <div class="cn-progress"><span id="quickProgress" style="width:0%"></span></div>
+          <p class="cn-step-count" id="quickCount"></p>
+          <h2 id="quickTitle"></h2>
+          <div id="quickBody"></div>
+          <div style="display:flex;gap:8px;margin-top:18px">
+            <button class="btn" id="quickBack" type="button">Back</button>
+            <button class="btn primary" id="quickNext" type="button">Next</button>
+          </div>
+        </section>
+
+        <form id="fullForm">
+          <details class="cn-section" open>
+            <summary>Section A · Client</summary>
+            <div class="cn-section-body">
+              <div class="cn-row">
+                <div class="cn-field"><label for="firstName">First name</label><input id="firstName" name="firstName" autocomplete="off" /></div>
+                <div class="cn-field"><label for="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="off" /></div>
+                <div class="cn-field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="off" /></div>
+              </div>
+              <div class="cn-row">
+                <div class="cn-field">
+                  <label for="dateOfBirth">Date of birth</label>
+                  <input id="dateOfBirth" name="dateOfBirth" type="date" />
+                  <span class="cn-hint" id="ageHint">Age is calculated from the date of birth.</span>
+                </div>
+                <div class="cn-field"><label for="state">State</label><input id="state" name="state" maxlength="2" placeholder="TX" style="text-transform:uppercase" /></div>
+                <div class="cn-field">
+                  <label for="sex">Sex / rating class</label>
+                  <select id="sex" name="sex">
+                    <option value="">Not recorded</option>
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                    <option value="unspecified">Unspecified</option>
+                  </select>
+                  <span class="cn-hint">Only used where a product's build chart or rating class requires it.</span>
+                </div>
+              </div>
+              <div class="cn-row">
+                <div class="cn-field"><label for="requestedFaceAmount">Requested coverage amount</label><input id="requestedFaceAmount" name="requestedFaceAmount" inputmode="numeric" placeholder="15000" /></div>
+                <div class="cn-field"><label for="monthlyBudget">Maximum monthly budget</label><input id="monthlyBudget" name="monthlyBudget" inputmode="numeric" placeholder="95" /></div>
+                <div class="cn-field">
+                  <label for="leadId">Existing CRM lead</label>
+                  <select id="leadId" name="leadId"><option value="">Not linked</option></select>
+                  <span class="cn-hint">Links this case to a lead in the CRM.</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cn-section" open>
+            <summary>Section B · Build</summary>
+            <div class="cn-section-body">
+              <div class="cn-row">
+                <div class="cn-field"><label for="heightFeet">Height (feet)</label><input id="heightFeet" name="heightFeet" inputmode="numeric" /></div>
+                <div class="cn-field"><label for="heightInches">Height (inches)</label><input id="heightInches" name="heightInches" inputmode="numeric" /></div>
+                <div class="cn-field"><label for="weightPounds">Weight (pounds)</label><input id="weightPounds" name="weightPounds" inputmode="numeric" /></div>
+              </div>
+              <p class="cn-hint" id="bmiHint">BMI is shown for reference only. Eligibility comes from each product's build chart, not from BMI.</p>
+              <div class="cn-checks">
+                <label class="cn-check"><input type="checkbox" id="recentUnexplainedWeightLoss" /> <span>Recent unexplained weight loss</span></label>
+                <label class="cn-check"><input type="checkbox" id="amputation" /> <span>Amputation</span></label>
+              </div>
+              <div class="cn-row" style="margin-top:12px">
+                <div class="cn-field"><label for="weightLossPounds">Pounds recently lost</label><input id="weightLossPounds" inputmode="numeric" /></div>
+                <div class="cn-field"><label for="amputationNote">Amputation note</label><input id="amputationNote" /></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="cn-section" open>
+            <summary>Section C · Tobacco and nicotine</summary>
+            <div class="cn-section-body">
+              <label class="cn-check" style="margin-bottom:12px"><input type="checkbox" id="neverUsed" /> <span>Never used any tobacco or nicotine</span></label>
+              <div class="cn-checks" id="tobaccoProducts"></div>
+              <div class="cn-row" style="margin-top:12px">
+                <div class="cn-field">
+                  <label for="tobaccoLastUsed">Date last used</label>
+                  <input id="tobaccoLastUsed" placeholder="2019-06-01 or &quot;3 years ago&quot;" />
+                  <span class="cn-hint" id="tobaccoDateHint">Shorthand such as "3 years ago" is accepted and flagged as approximate.</span>
+                </div>
+                <div class="cn-field"><label for="tobaccoFrequency">Frequency</label><input id="tobaccoFrequency" placeholder="Half a pack a day" /></div>
+              </div>
+              <p class="cn-hint">Each product classifies tobacco with its own configured lookback. Nothing is assumed here.</p>
+            </div>
+          </details>
+
+          <details class="cn-section" open>
+            <summary>Section D · Medical conditions</summary>
+            <div class="cn-section-body">
+              <div class="cn-field">
+                <label for="conditionSearch">Search conditions</label>
+                <input id="conditionSearch" type="search" placeholder="Type a condition, e.g. diabetes, afib, oxygen" />
+                <span class="cn-hint">Search by name, alias, or category. Only conditions you record are treated as known.</span>
+              </div>
+              <div id="conditionResults" class="cn-pill-list" style="margin-bottom:14px"></div>
+              <label class="cn-check" style="margin-bottom:12px"><input type="checkbox" id="screenedAll" /> <span>I asked about every condition on the list and the client denied the rest</span></label>
+              <p class="cn-hint">Leave that unchecked while the interview is in progress. Conditions you have not asked about stay "unknown" and are reported as missing information rather than treated as a "no".</p>
+              <div id="conditionList"></div>
+            </div>
+          </details>
+
+          <details class="cn-section">
+            <summary>Section E · Medications</summary>
+            <div class="cn-section-body">
+              <div class="cn-row">
+                <div class="cn-field"><label for="medName">Medication name</label><input id="medName" list="medicationSuggestions" /><datalist id="medicationSuggestions"></datalist></div>
+                <div class="cn-field"><label for="medDosage">Dosage</label><input id="medDosage" /></div>
+                <div class="cn-field"><label for="medFrequency">Frequency</label><input id="medFrequency" /></div>
+              </div>
+              <div class="cn-row">
+                <div class="cn-field"><label for="medReason">Reason prescribed</label><input id="medReason" /></div>
+                <div class="cn-field"><label for="medStart">Start date</label><input id="medStart" type="date" /></div>
+                <div class="cn-field"><label for="medEnd">End date</label><input id="medEnd" type="date" /></div>
+              </div>
+              <div class="cn-checks">
+                <label class="cn-check"><input type="checkbox" id="medActive" checked /> <span>Currently active</span></label>
+                <label class="cn-check"><input type="checkbox" id="medReasonUnknown" /> <span>Client does not know what it is for</span></label>
+              </div>
+              <p class="cn-hint">A medication name never sets a diagnosis on its own. When the reason is unknown you will be prompted to ask.</p>
+              <button class="btn" id="addMedication" type="button" style="margin-top:12px">Add medication</button>
+              <div id="medicationList" style="margin-top:12px"></div>
+            </div>
+          </details>
+
+          <details class="cn-section">
+            <summary>Section F · Functional status</summary>
+            <div class="cn-section-body">
+              <div class="cn-checks" id="functionalFields"></div>
+            </div>
+          </details>
+
+          <details class="cn-section" open>
+            <summary>Section G · Review</summary>
+            <div class="cn-section-body">
+              <div id="reviewPanel"><p class="cn-empty">Fill in the sections above to see the review summary.</p></div>
+            </div>
+          </details>
+        </form>
+      </main>
+    </div>
+    <script type="module" src="/assets/underwriting-intake.js"></script>
+  </body>
+</html>

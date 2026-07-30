@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carrier Navigator | Underwriting placement assistant</title>
+    <meta name="description" content="Rank likely carrier placement for final expense clients against stored field-underwriting guidelines." />
+    <link rel="stylesheet" href="/assets/product.css" />
+    <link rel="stylesheet" href="/assets/underwriting.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">RA</div>
+          <div><strong>Revenue Atlas AI</strong><span>Carrier Navigator</span></div>
+        </div>
+        <nav class="nav" aria-label="Carrier Navigator navigation">
+          <a href="/app.html">My CRM Workspace</a>
+          <a class="active" href="/underwriting">Carrier Navigator</a>
+          <a href="/underwriting/new">New underwriting case</a>
+          <a href="/admin/carriers">Admin · Carriers</a>
+          <a href="/admin/products">Admin · Products</a>
+          <a href="/admin/build-charts">Admin · Build charts</a>
+          <a href="/admin/rules">Admin · Rules</a>
+          <a href="/admin/documents">Admin · Documents</a>
+        </nav>
+        <div class="side-card">
+          <strong>Operating rule</strong>
+          <small>The engine ranks likely placement from stored guidelines. The carrier makes the final decision.</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">Underwriting · field placement</div>
+            <h1>Carrier Navigator</h1>
+            <p>Enter a client's age, build, tobacco use, and health history, then see where they are most likely to qualify.</p>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="/underwriting/new">Start new case</a>
+          </div>
+        </header>
+
+        <div id="banners"></div>
+
+        <section class="cn-card">
+          <h3>Find a case</h3>
+          <p class="cn-sub">Search by client name, phone number, case ID, or carrier. Medical details are never searchable and never appear in a URL.</p>
+          <form id="searchForm" class="cn-field" style="margin:0">
+            <label for="searchInput">Search</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="searchInput" type="search" placeholder="Name, phone, case ID, or carrier" style="flex:1 1 260px" />
+              <button class="btn primary" type="submit">Search</button>
+              <button class="btn" type="button" id="clearSearch">Clear</button>
+            </div>
+          </form>
+          <div id="searchResults"></div>
+        </section>
+
+        <section class="cn-counts" id="counts" aria-label="Case counts"></section>
+
+        <section class="cn-card">
+          <h3>Carrier-guideline update alerts</h3>
+          <p class="cn-sub">Guideline gaps and administrator actions that affect how results are calculated.</p>
+          <div id="alerts"></div>
+        </section>
+
+        <div class="cn-columns">
+          <div>
+            <section class="cn-card">
+              <h3>Recent cases</h3>
+              <div id="recentCases"></div>
+            </section>
+          </div>
+          <div>
+            <section class="cn-card">
+              <h3>Cases with missing information</h3>
+              <p class="cn-sub">These cases have unanswered questions that are holding a product in an incomplete state.</p>
+              <div id="missingCases"></div>
+            </section>
+            <section class="cn-card">
+              <h3>Cases needing administrator review</h3>
+              <div id="reviewCases"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/assets/underwriting-dashboard.js"></script>
+  </body>
+</html>

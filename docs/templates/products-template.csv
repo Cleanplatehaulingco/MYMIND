@@ -1,0 +1,2 @@
+carrier_abbreviation,product_name,issuing_company,product_type,min_issue_age,max_issue_age,min_face_amount,max_face_amount,benefit_types,tobacco_classes,tobacco_lookback_months,marijuana_treated_as,default_benefit_type,e_application_url,effective_date,expiration_date,active
+EXAMPLE,Example Final Expense,Exact issuing company from the carrier guide,Final expense whole life,50,85,2000,25000,LEVEL|GRADED|MODIFIED,tobacco|non-tobacco,leave blank when the carrier has no quit-date lookback,tobacco | non-tobacco | unspecified,LEVEL,https://eapp.example.com/fe,2026-01-01,,true

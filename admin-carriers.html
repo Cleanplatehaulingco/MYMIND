@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carriers | Carrier Navigator admin</title>
+    <meta name="description" content="Create, edit, enable, and verify carrier records." />
+    <link rel="stylesheet" href="/assets/product.css" />
+    <link rel="stylesheet" href="/assets/underwriting.css" />
+  </head>
+  <body data-admin-page="carriers">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">RA</div>
+          <div><strong>Revenue Atlas AI</strong><span>Carrier Navigator admin</span></div>
+        </div>
+        <nav class="nav" aria-label="Carrier Navigator navigation">
+          <a href="/app.html">My CRM Workspace</a>
+          <a href="/underwriting">Carrier Navigator</a>
+          <a class="active" href="/admin/carriers">Admin · Carriers</a>
+          <a href="/admin/products">Admin · Products</a>
+          <a href="/admin/build-charts">Admin · Build charts</a>
+          <a href="/admin/rules">Admin · Rules</a>
+          <a href="/admin/documents">Admin · Documents</a>
+        </nav>
+        <div class="side-card">
+          <strong>Verified beats fast</strong>
+          <small>Imports and extractions always land as drafts. A person compares them with the source page before they affect any placement.</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">Administrator</div>
+            <h1>Carriers</h1>
+            <p>Create, edit, enable, and verify carrier records.</p>
+          </div>
+          <div class="actions" id="pageActions"></div>
+        </header>
+        <div id="banners"></div>
+        <div id="root"></div>
+      </main>
+    </div>
+    <script type="module" src="/assets/underwriting-admin.js"></script>
+  </body>
+</html>
